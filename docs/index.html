@@ -3,206 +3,448 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Svod — Soviet and Russian Research Data Archive</title>
-  <meta name="description" content="Interactive archive and R package spanning 145 versioned Soviet and Russian datasets (1913–2025), 3,135 regional indicators, archival errata forensics, and SHA-256 verified downloads.">
+  <title>SVOD — Soviet &amp; Russian Statistical Archive (1913–2025)</title>
+  <meta name="description" content="Bold Constructivist editorial showcase and R archive spanning 145 SHA-256 verified Soviet and Russian statistical tables (1913–2025), 3,135 regional indicators, and archival errata forensics.">
   <link rel="stylesheet" href="explorer.css">
 </head>
 <body>
-  <div class="shell">
-    <header class="masthead">
-      <a class="brand" href="#explore">
+  <header class="rail">
+    <div class="rail-inner">
+      <a class="rail-mark" href="#top">
+        <span class="rail-square" aria-hidden="true"></span>
         <strong>SVOD</strong>
-        <span id="version-tag">v0.3.0</span>
       </a>
-      <nav class="nav-tabs" role="tablist" aria-label="Main sections">
-        <button class="tab-btn" role="tab" id="tab-explore" aria-controls="panel-explore" aria-selected="true" data-tab="explore" data-i18n="tab_explore">Explore Data</button>
-        <button class="tab-btn" role="tab" id="tab-catalog" aria-controls="panel-catalog" aria-selected="false" data-tab="catalog" data-i18n="tab_catalog">Catalog &amp; Indicators</button>
-        <button class="tab-btn" role="tab" id="tab-errata" aria-controls="panel-errata" aria-selected="false" data-tab="errata" data-i18n="tab_errata">Archival Errata</button>
-        <button class="tab-btn" role="tab" id="tab-rpkg" aria-controls="panel-rpkg" aria-selected="false" data-tab="rpkg" data-i18n="tab_rpkg">R Package</button>
+      <nav class="rail-links" aria-label="Archive chapters">
+        <a href="#plate-1" data-i18n="nav_century">I. 1913–1987</a>
+        <a href="#plate-2" data-i18n="nav_republics">II. Republics</a>
+        <a href="#plate-3" data-i18n="nav_transition">III. 1990–2025</a>
+        <a href="#plate-4" data-i18n="nav_regions">IV. Regions</a>
+        <a href="#plate-5" data-i18n="nav_elections">V. Elections</a>
+        <a href="#errata" data-i18n="nav_errata">Errata</a>
+        <a href="#catalog" data-i18n="nav_catalog">Index (145)</a>
+        <a href="#rpkg" data-i18n="nav_r">R Package</a>
       </nav>
-      <div class="masthead-actions">
-        <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch language">RU</button>
-        <a class="btn" href="https://github.com/msaule/svod" target="_blank" rel="noopener">GitHub</a>
+      <div class="rail-actions">
+        <button type="button" class="btn-flat" id="lang-toggle" aria-label="Switch language">RU</button>
+        <a class="btn-flat" href="https://github.com/msaule/svod" target="_blank" rel="noopener">GitHub</a>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <section class="intro-band">
-      <div>
-        <h1 data-i18n="hero_title">Soviet and Russian Research Data Archive</h1>
-        <p class="lede" data-i18n="hero_lede">
-          Reproducible historical and modern statistics (1913–2025) from Goskomstat yearbooks, Rosstat regional and municipal registers, Russian precinct election records, and post-Soviet transition panels — preserving raw printed errata, nested territories, and SHA-256 checksums.
-        </p>
+  <main id="top">
+    <!-- ACT I: CONSTRUCTIVIST POSTER COVER -->
+    <section class="poster">
+      <div class="poster-grid">
+        <div class="poster-left">
+          <div>
+            <h1 class="poster-title" id="hero-h1">
+              <span data-i18n="hero_line1">SVOD</span>
+              <span class="accent-red">1913—2025</span>
+            </h1>
+            <p class="poster-manifesto" data-i18n="hero_lede">
+              One hundred twelve years of Soviet and Russian quantitative history — <strong>145 SHA-256 verified tables</strong>, <strong>3,591,949 observations</strong>, and every original print misprint left intact.
+            </p>
+          </div>
+
+          <div>
+            <div class="poster-cmd-bar">
+              <code id="hero-cmd">remotes::install_github("msaule/svod", subdir = "pkg/svod")</code>
+              <button type="button" id="hero-copy-btn" data-copy-target="hero-cmd" data-i18n="copy">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="poster-right">
+          <div>
+            <div class="poster-graphic-head">
+              <div class="graphic-label" data-i18n="cover_plate_h">Archive Span · Six Bundled Panels</div>
+              <span>v0.3.0 · data-v0.3.0</span>
+            </div>
+            <div class="svg-stage" id="cover-svg-stage" style="margin-top:16px"></div>
+          </div>
+
+          <div class="poster-facts" id="poster-facts"></div>
+        </div>
       </div>
-      <dl class="summary-list" id="archive-stats"></dl>
     </section>
 
-    <main>
-      <!-- TAB 1: EXPLORE DATA -->
-      <section class="panel" id="panel-explore" role="tabpanel" aria-labelledby="tab-explore">
-        <div class="subnav" role="group" aria-label="Interactive charts">
-          <button type="button" class="subnav-btn" data-chart="century" aria-pressed="true" data-i18n="chart_century">USSR Century (1913–1987)</button>
-          <button type="button" class="subnav-btn" data-chart="republics" aria-pressed="false" data-i18n="chart_republics">USSR Republics (1979–1990)</button>
-          <button type="button" class="subnav-btn" data-chart="transition" aria-pressed="false" data-i18n="chart_transition">Post-Soviet Transition (1990–2025)</button>
-          <button type="button" class="subnav-btn" data-chart="regions" aria-pressed="false" data-i18n="chart_regions">Russian Regions (2001–2024)</button>
-          <button type="button" class="subnav-btn" data-chart="elections" aria-pressed="false" data-i18n="chart_elections">Russian Elections (2000–2024)</button>
-        </div>
-
-        <div class="chart-frame">
-          <div class="chart-head">
-            <div>
-              <h2 id="chart-title"></h2>
-              <p class="lede" id="chart-subtitle"></p>
+    <!-- PLATE I: USSR CENTURY (1913-1987) -->
+    <section class="band band-paper" id="plate-1">
+      <div class="spread">
+        <div class="plate-grid">
+          <div class="plate-aside">
+            <div class="plate-num">
+              <span data-i18n="p1_num">Plate I · Goskomstat 1987</span>
+              <span>1913–1987</span>
             </div>
-            <div class="chart-actions">
-              <button type="button" class="btn btn-copy" id="copy-r-btn" data-i18n="copy_r">Copy R Code</button>
-              <button type="button" class="btn btn-copy" id="copy-cite-btn" data-i18n="copy_cite">Copy Citation</button>
+            <h2 class="plate-title" data-i18n="p1_title">Plan Versus Reality</h2>
+            <p class="plate-copy" data-i18n="p1_copy">
+              Soviet anniversary yearbooks routinely printed 1987 plan targets in the same table as realized output. Svod splits every series strictly into realized observations and plan figures, preserving pre-1940 and post-1940 territorial border notes.
+            </p>
+            <div class="plate-controls">
+              <div class="ctrl-field">
+                <label for="sel-century" data-i18n="lbl_measure_36">Measure (36 series)</label>
+                <select id="sel-century"></select>
+              </div>
+            </div>
+            <div class="plate-actions">
+              <button type="button" class="btn-flat" id="p1-copy-r" data-i18n="copy_r">Copy R Code</button>
+              <button type="button" class="btn-flat" id="p1-copy-cite" data-i18n="copy_cite">Copy Citation</button>
             </div>
           </div>
 
-          <div class="controls" id="chart-controls"></div>
-          <div id="chart-callout" class="callout" hidden></div>
-          <div class="legend-row" id="chart-legend"></div>
-
-          <div class="svg-wrap" id="chart-stage">
-            <div class="chart-tooltip" id="chart-tooltip" hidden></div>
-          </div>
-
-          <p class="chart-note" id="chart-note"></p>
-          <div id="chart-extra-table"></div>
-
-          <details style="margin-top:14px">
-            <summary data-i18n="show_r_code">Reproducible R snippet</summary>
-            <pre><code id="chart-r-preview"></code></pre>
-          </details>
-        </div>
-      </section>
-
-      <!-- TAB 2: CATALOG & INDICATORS -->
-      <section class="panel" id="panel-catalog" role="tabpanel" aria-labelledby="tab-catalog" hidden>
-        <div class="chart-head">
-          <div>
-            <h2 data-i18n="cat_title">Catalog &amp; Regional Indicator Index</h2>
-            <p class="lede" data-i18n="cat_sub">Search all 145 versioned datasets and 3,135 Rosstat regional indicator codes (such as Y477110005) offline.</p>
-          </div>
-          <div class="subnav" style="margin:0;padding:0;border:0">
-            <button type="button" class="subnav-btn" id="mode-datasets" aria-pressed="true" data-i18n="mode_datasets">Datasets (145)</button>
-            <button type="button" class="subnav-btn" id="mode-indicators" aria-pressed="false" data-i18n="mode_indicators">Regional Indicators (3,135)</button>
+          <div class="plate-canvas">
+            <div class="canvas-head">
+              <h3 id="p1-chart-title"></h3>
+              <span class="unit-tag" id="p1-unit"></span>
+            </div>
+            <div class="legend-inline" id="p1-legend"></div>
+            <div class="svg-stage" id="p1-stage"></div>
+            <p class="plate-footnote" id="p1-note"></p>
+            <details class="r-fold">
+              <summary data-i18n="show_r">Reproducible R snippet</summary>
+              <pre class="code-block"><code id="p1-code"></code></pre>
+            </details>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="controls">
-          <div class="control-group" style="flex:1 1 260px">
-            <label for="cat-query" data-i18n="lbl_search">Search (EN / RU / indicator code)</label>
-            <input id="cat-query" type="search" placeholder="e.g. pensions, Y477110005, elections, mun_births">
+    <!-- PLATE II: FIFTEEN UNION REPUBLICS (1979-1990) -->
+    <section class="band band-dark" id="plate-2">
+      <div class="spread">
+        <div class="plate-grid">
+          <div class="plate-aside">
+            <div class="plate-num">
+              <span data-i18n="p2_num">Plate II · Union Republics</span>
+              <span>1979–1990</span>
+            </div>
+            <h2 class="plate-title" data-i18n="p2_title">Fifteen Republics, Never Double-Counted</h2>
+            <p class="plate-copy" data-i18n="p2_copy">
+              Before dissolution, the USSR spanned fifteen union republics from the RSFSR to Estonia. Svod isolates union totals from constituent republics so cross-republic sums reconcile against printed census totals.
+            </p>
+            <div class="plate-controls">
+              <div class="ctrl-field">
+                <label for="sel-rep-ds" data-i18n="lbl_series">Republic Series</label>
+                <select id="sel-rep-ds"></select>
+              </div>
+            </div>
+            <div class="plate-callout-stat" id="p2-stat"></div>
+            <div class="plate-actions">
+              <button type="button" class="btn-flat" id="p2-copy-r" data-i18n="copy_r">Copy R Code</button>
+            </div>
           </div>
-          <div class="control-group" id="cat-lib-wrap">
+
+          <div class="plate-canvas">
+            <div class="canvas-head">
+              <h3 id="p2-chart-title"></h3>
+              <span class="unit-tag" id="p2-unit"></span>
+            </div>
+            <div class="svg-stage" id="p2-stage"></div>
+            <p class="plate-footnote" id="p2-note"></p>
+            <details class="r-fold">
+              <summary data-i18n="show_r">Reproducible R snippet</summary>
+              <pre class="code-block"><code id="p2-code"></code></pre>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATE III: POST-SOVIET TRANSITION (1990-2025) -->
+    <section class="band band-paper" id="plate-3">
+      <div class="spread">
+        <div class="plate-grid">
+          <div class="plate-aside">
+            <div class="plate-num">
+              <span data-i18n="p3_num">Plate III · Transition Panel</span>
+              <span>1990–2025</span>
+            </div>
+            <h2 class="plate-title" data-i18n="p3_title">Shock &amp; Divergence</h2>
+            <p class="plate-copy" data-i18n="p3_copy">
+              Twenty-one post-Soviet and Central European comparators from World Bank WDI and Maddison Project Database 2023. Toggle the 1990 baseline index to trace mortality shocks and GDP recovery side by side.
+            </p>
+            <div class="plate-controls">
+              <div class="ctrl-field">
+                <label for="sel-trans-ind" data-i18n="lbl_indicator">Indicator</label>
+                <select id="sel-trans-ind"></select>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="chk-trans-idx">
+                <span data-i18n="index_1990">Index all series to 1990 = 100</span>
+              </label>
+              <div class="ctrl-field">
+                <label data-i18n="lbl_countries">Countries (21 available)</label>
+                <div class="country-chips" id="trans-countries"></div>
+              </div>
+            </div>
+            <div class="plate-actions">
+              <button type="button" class="btn-flat" id="p3-copy-r" data-i18n="copy_r">Copy R Code</button>
+            </div>
+          </div>
+
+          <div class="plate-canvas">
+            <div class="canvas-head">
+              <h3 id="p3-chart-title"></h3>
+              <span class="unit-tag" id="p3-unit"></span>
+            </div>
+            <div class="legend-inline" id="p3-legend"></div>
+            <div class="svg-stage" id="p3-stage"></div>
+            <p class="plate-footnote" id="p3-note"></p>
+            <details class="r-fold">
+              <summary data-i18n="show_r">Reproducible R snippet</summary>
+              <pre class="code-block"><code id="p3-code"></code></pre>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATE IV: RUSSIAN REGIONS & THE MATRYOSHKA TRAP (2001-2024) -->
+    <section class="band band-paper" id="plate-4" style="background: var(--paper-deep)">
+      <div class="spread">
+        <div class="plate-grid">
+          <div class="plate-aside">
+            <div class="plate-num">
+              <span data-i18n="p4_num">Plate IV · Rosstat Subjects</span>
+              <span>2001–2024</span>
+            </div>
+            <h2 class="plate-title" data-i18n="p4_title">The Matryoshka Trap</h2>
+            <p class="plate-copy" data-i18n="p4_copy">
+              Raw Russian regional tables include Tyumen and Arkhangelsk twice: once combined with their autonomous okrugs (KhMAO, YaNAO, Nenets) and once separately. Uncheck deduplication to watch the exact double-counted inflation appear in vermilion.
+            </p>
+            <div class="plate-controls">
+              <div class="ctrl-field">
+                <label for="sel-reg-ind" data-i18n="lbl_indicator">Indicator</label>
+                <select id="sel-reg-ind"></select>
+              </div>
+              <div class="ctrl-field">
+                <label for="sel-reg-yr" data-i18n="lbl_year">Year</label>
+                <select id="sel-reg-yr"></select>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="chk-reg-dedupe" checked>
+                <span data-i18n="dedupe_on">Apply svod_dedupe_regions() — exclude nested parent oblasts</span>
+              </label>
+            </div>
+            <div class="plate-callout-stat" id="p4-stat"></div>
+            <div class="plate-actions">
+              <button type="button" class="btn-flat" id="p4-copy-r" data-i18n="copy_r">Copy R Code</button>
+            </div>
+          </div>
+
+          <div class="plate-canvas">
+            <div class="canvas-head">
+              <h3 id="p4-chart-title"></h3>
+              <span class="unit-tag" id="p4-unit"></span>
+            </div>
+            <div class="svg-stage" id="p4-stage"></div>
+            <p class="plate-footnote" id="p4-note"></p>
+            <details class="r-fold">
+              <summary data-i18n="show_r">Reproducible R snippet</summary>
+              <pre class="code-block"><code id="p4-code"></code></pre>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATE V: RUSSIAN FEDERAL ELECTIONS (2000-2024) -->
+    <section class="band band-dark" id="plate-5">
+      <div class="spread">
+        <div class="plate-grid">
+          <div class="plate-aside">
+            <div class="plate-num">
+              <span data-i18n="p5_num">Plate V · Precinct Returns</span>
+              <span>2000–2024</span>
+            </div>
+            <h2 class="plate-title" data-i18n="p5_title">One Million Precincts</h2>
+            <p class="plate-copy" data-i18n="p5_copy">
+              All eleven Russian national contests aggregated from over 1.045 million raw precinct protocols. Remote electronic voting (DEG) stays quarantined from paper precincts, and truncated 2004/2021 RED files are replaced by complete S19 records.
+            </p>
+            <div class="plate-controls">
+              <div class="ctrl-field">
+                <label for="sel-elec-type" data-i18n="lbl_contest">Contest Type</label>
+                <select id="sel-elec-type">
+                  <option value="all">All 11 contests</option>
+                  <option value="presidential">Presidential (6)</option>
+                  <option value="parliamentary">Parliamentary (5)</option>
+                </select>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="chk-elec-on" checked>
+                <span data-i18n="show_online">Show online remote voting rows (2021 / 2024) separately</span>
+              </label>
+            </div>
+            <div class="plate-actions">
+              <button type="button" class="btn-flat" id="p5-copy-r" data-i18n="copy_r">Copy R Code</button>
+            </div>
+          </div>
+
+          <div class="plate-canvas">
+            <div class="canvas-head">
+              <h3 id="p5-chart-title"></h3>
+              <span class="unit-tag" id="p5-unit"></span>
+            </div>
+            <div class="legend-inline" id="p5-legend"></div>
+            <div class="svg-stage" id="p5-stage"></div>
+            <div class="table-scroll" id="p5-table" style="margin-top:18px"></div>
+            <p class="plate-footnote" id="p5-note"></p>
+            <details class="r-fold">
+              <summary data-i18n="show_r">Reproducible R snippet</summary>
+              <pre class="code-block"><code id="p5-code"></code></pre>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT III: ARCHIVAL FORENSICS & ERRATA -->
+    <section class="band band-paper" id="errata">
+      <div class="spread">
+        <div class="section-head">
+          <h2 data-i18n="err_title">Archival Forensics &amp; Errata</h2>
+          <p data-i18n="err_sub">
+            Svod never silently alters primary records. Original 1991 Moscow print misprints, HTML OCR corruptions, OKTMO collisions, and upstream GitHub file truncations are preserved verbatim and documented with evidence.
+          </p>
+        </div>
+
+        <div class="forensic-cases">
+          <div class="forensic-case">
+            <h3 data-i18n="case1_h">The Two-Million Soviet Misprint (1991)</h3>
+            <p data-i18n="case1_p">
+              On page 68 of Goskomstat's 1990 yearbook, USSR rural population on 1 Jan 1991 prints as 96,381 thousand instead of 98,381 thousand — a boldface 8 → 6 typesetting failure repeated across RSFSR (146,543 vs 148,543) and six other cells, verified directly against printed page scans pp. 67–73.
+            </p>
+          </div>
+          <div class="forensic-case">
+            <h3 data-i18n="case2_h">ERR-ELEC-03: Truncated Election CSVs</h3>
+            <p data-i18n="case2_p">
+              In the upstream RED repository (commit ee9ead07), 2004.csv and 2021.csv truncate mid-line at 4.4 MiB and exactly 12.0 MiB. Svod caught both truncations during precinct reconciliation and substituted complete untruncated S19 files (95,426 and 94,952 UIKs) tagged explicitly by source_id.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="ctrl-field">
+            <label for="err-kind" data-i18n="lbl_err_kind">Defect Kind</label>
+            <select id="err-kind"></select>
+          </div>
+          <div class="ctrl-field">
+            <label for="err-ds" data-i18n="lbl_dataset">Dataset</label>
+            <select id="err-ds"></select>
+          </div>
+          <div class="mono" id="err-count" style="margin-left:auto;padding-bottom:8px"></div>
+        </div>
+
+        <div class="table-scroll" id="err-table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- ACT IV: COMPLETE CATALOG & 3,135 REGIONAL INDICATORS -->
+    <section class="band band-paper" id="catalog" style="background: var(--paper-deep)">
+      <div class="spread">
+        <div class="section-head">
+          <h2 data-i18n="cat_title">Complete Archive Index</h2>
+          <p data-i18n="cat_sub">
+            Instant offline search across all 145 SHA-256 verified tables and 3,135 Rosstat regional indicator codes (try Y477110005, pensions, elections, or mun_births).
+          </p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="mode-switch" role="group" aria-label="Index view">
+            <button type="button" id="mode-datasets" aria-pressed="true" data-i18n="mode_datasets">Datasets (145)</button>
+            <button type="button" id="mode-indicators" aria-pressed="false" data-i18n="mode_indicators">Indicators (3,135)</button>
+          </div>
+          <div class="ctrl-field" style="flex:1 1 280px">
+            <label for="cat-query" data-i18n="lbl_search">Filter (EN / RU / indicator code)</label>
+            <input id="cat-query" type="search" placeholder="Y477110005, pensions, mun_births, elections...">
+          </div>
+          <div class="ctrl-field" id="cat-lib-wrap">
             <label for="cat-lib" data-i18n="lbl_collection">Collection</label>
             <select id="cat-lib"></select>
           </div>
-          <div class="control-group" id="cat-lic-wrap">
-            <label for="cat-lic" data-i18n="lbl_license">License bucket</label>
+          <div class="ctrl-field" id="cat-lic-wrap">
+            <label for="cat-lic" data-i18n="lbl_license">License Bucket</label>
             <select id="cat-lic"></select>
           </div>
         </div>
 
-        <p class="chart-note" id="cat-count" style="margin-top:0"></p>
-        <div class="table-wrap" id="cat-table-wrap"></div>
-      </section>
+        <p class="mono" id="cat-count" style="margin:0 0 10px"></p>
+        <div class="table-scroll" id="cat-table-wrap"></div>
+      </div>
+    </section>
 
-      <!-- TAB 3: ARCHIVAL ERRATA -->
-      <section class="panel" id="panel-errata" role="tabpanel" aria-labelledby="tab-errata" hidden>
-        <h2 data-i18n="err_title">Archival Forensics &amp; Source Errata</h2>
-        <p class="lede" data-i18n="err_sub">
-          Svod never silently alters primary sources. Original print misprints, HTML OCR defects, nested OKTMO collisions, and upstream file truncations are preserved verbatim and documented with verifiable evidence.
-        </p>
-        <div class="controls">
-          <div class="control-group">
-            <label for="err-kind" data-i18n="lbl_err_kind">Defect kind</label>
-            <select id="err-kind"></select>
-          </div>
-          <div class="control-group">
-            <label for="err-ds" data-i18n="lbl_dataset">Dataset</label>
-            <select id="err-ds"></select>
-          </div>
+    <!-- ACT V: R PACKAGE WORKBENCH & COLOPHON -->
+    <section class="band band-dark" id="rpkg">
+      <div class="spread">
+        <div class="section-head">
+          <h2 data-i18n="rpkg_title">One-Line R Workbench</h2>
+          <p data-i18n="rpkg_sub">
+            Six curated panels ship offline inside the svod package; all 145 extended tables download on demand from GitHub Releases data-v0.3.0 with automatic SHA-256 verification and local caching.
+          </p>
         </div>
-        <p class="chart-note" id="err-count" style="margin-top:0"></p>
-        <div class="table-wrap" id="err-table-wrap"></div>
-      </section>
 
-      <!-- TAB 4: R PACKAGE -->
-      <section class="panel" id="panel-rpkg" role="tabpanel" aria-labelledby="tab-rpkg" hidden>
-        <h2 data-i18n="rpkg_title">One-Line Access in R</h2>
-        <p class="lede" data-i18n="rpkg_sub">
-          The svod R package ships six curated datasets offline and retrieves any of the 145 versioned GitHub Releases tables in one line with automatic SHA-256 verification and local caching.
-        </p>
-
-        <div class="code-grid" style="margin-top:16px">
-          <div class="code-card">
-            <div class="code-card-head">
-              <h3 data-i18n="r_install_h">Install &amp; Explore Offline</h3>
-              <button type="button" class="btn btn-copy" data-copy-target="code-install" data-i18n="copy">Copy</button>
+        <div class="r-grid">
+          <div class="r-recipe">
+            <div class="r-recipe-head">
+              <h3 data-i18n="r_install_h">Install &amp; Offline Search</h3>
+              <button type="button" class="btn-flat" data-copy-target="code-install" data-i18n="copy">Copy</button>
             </div>
-            <pre><code id="code-install">remotes::install_github("msaule/svod", subdir = "pkg/svod")
+            <pre class="code-block"><code id="code-install">remotes::install_github("msaule/svod", subdir = "pkg/svod")
 library(svod)
 
-# Six real curated datasets ship inside the package:
-head(ussr_century)
-head(russia_elections)
-svod_search("Y477110005")</code></pre>
+svod_search("Y477110005")
+svod_search("pensions")</code></pre>
           </div>
 
-          <div class="code-card">
-            <div class="code-card-head">
-              <h3 data-i18n="r_fetch_h">One-Line SHA-256 Verified Retrieval</h3>
-              <button type="button" class="btn btn-copy" data-copy-target="code-fetch" data-i18n="copy">Copy</button>
+          <div class="r-recipe">
+            <div class="r-recipe-head">
+              <h3 data-i18n="r_fetch_h">Verified One-Line Fetch</h3>
+              <button type="button" class="btn-flat" data-copy-target="code-fetch" data-i18n="copy">Copy</button>
             </div>
-            <pre><code id="code-fetch"># Downloads from GitHub Releases data-v0.3.0, checks SHA-256, caches locally:
-births <- svod_get("mun_births", years = 2018:2023)
+            <pre class="code-block"><code id="code-fetch">births   <- svod_get("mun_births", years = 2018:2023)
+elec     <- svod_get("rus_elections_regional", years = 2024)
 pensions <- svod_get("su_pensions_1991")
-svod_cite(births)
-svod_codebook(births)</code></pre>
+svod_cite(births)</code></pre>
           </div>
 
-          <div class="code-card">
-            <div class="code-card-head">
-              <h3 data-i18n="r_geo_h">Region Crosswalk &amp; Deduplication</h3>
-              <button type="button" class="btn btn-copy" data-copy-target="code-geo" data-i18n="copy">Copy</button>
+          <div class="r-recipe">
+            <div class="r-recipe-head">
+              <h3 data-i18n="r_geo_h">Crosswalk &amp; Deduplication</h3>
+              <button type="button" class="btn-flat" data-copy-target="code-geo" data-i18n="copy">Copy</button>
             </div>
-            <pre><code id="code-geo"># Prevent Tyumen &amp; Arkhangelsk nested double-counting:
-r2023 <- svod_dedupe_regions(subset(russia_regions_core, year == 2023))
+            <pre class="code-block"><code id="code-geo">r2023 <- svod_dedupe_regions(subset(russia_regions_core, year == 2023))
 
-# Match Cyrillic, English, OKTMO, ISO, and Soviet names safely:
 svod_match_regions(c("Moscow", "01000000", "RSFSR", "11000000"),
                    to = "name_en", report = TRUE)</code></pre>
           </div>
 
-          <div class="code-card">
-            <div class="code-card-head">
-              <h3 data-i18n="r_panel_h">Municipal Panel &amp; Vintage Comparison</h3>
-              <button type="button" class="btn btn-copy" data-copy-target="code-panel" data-i18n="copy">Copy</button>
+          <div class="r-recipe">
+            <div class="r-recipe-head">
+              <h3 data-i18n="r_panel_h">Municipal Balance &amp; Errata</h3>
+              <button type="button" class="btn-flat" data-copy-target="code-panel" data-i18n="copy">Copy</button>
             </div>
-            <pre><code id="code-panel"># Join all 8 municipal demography tables + accounting balance:
-mp <- svod_municipal_panel(years = 2020:2024)
-
-# Inspect exact archival errata before analyzing:
+            <pre class="code-block"><code id="code-panel">mp <- svod_municipal_panel(years = 2020:2024)
 svod_errata("su_territories_1991")
 svod_errata("rus_elections_regional")</code></pre>
           </div>
         </div>
 
-        <h3 data-i18n="bundled_h">Bundled Offline Datasets in svod 0.3.0</h3>
-        <div class="table-wrap" id="bundled-table-wrap"></div>
-      </section>
-    </main>
+        <h3 style="font:700 20px/1.2 var(--display);text-transform:uppercase;letter-spacing:0.06em;margin:0 0 12px" data-i18n="bundled_h">Bundled Offline Datasets in svod 0.3.0</h3>
+        <div class="table-scroll" id="bundled-table-wrap"></div>
+      </div>
+    </section>
+  </main>
 
-    <footer>
-      <span data-i18n="footer_left">Svod v0.3.0 · MIT software · Per-dataset upstream licenses preserved via svod_cite()</span>
+  <footer class="colophon">
+    <div class="colophon-inner">
+      <span data-i18n="footer_left">SVOD v0.3.0 · MIT Software · Upstream Licenses Preserved Per Dataset</span>
       <span>
-        <a href="https://github.com/msaule/svod" target="_blank" rel="noopener">Repository</a> ·
-        <a href="https://github.com/msaule/svod/releases/tag/data-v0.3.0" target="_blank" rel="noopener">Releases (data-v0.3.0)</a>
+        <a href="https://github.com/msaule/svod" target="_blank" rel="noopener">github.com/msaule/svod</a> ·
+        <a href="https://github.com/msaule/svod/releases/tag/data-v0.3.0" target="_blank" rel="noopener">Releases: data-v0.3.0</a>
       </span>
-    </footer>
-  </div>
+    </div>
+  </footer>
 
   <script src="data.js"></script>
   <script src="explorer.js"></script>
