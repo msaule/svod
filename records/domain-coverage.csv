@@ -1,0 +1,35 @@
+domain,scope_bucket,tables,reported,missing,libraries,sample_datasets,units_observed
+agriculture,comparative_or_international,1,4185,351,core,wdi_agriculture,see unit;text;year
+agriculture,soviet,3,152,0,core,ussr_agriculture;ussr_republic_grain;ussr_republic_yield,ordinal;page;see unit;text;year
+comparison,comparative_or_international,1,111,0,core,ucdp_annual,see unit;text;year
+consumption,comparative_or_international,2,14129,447,core,wdi_consumption;bis_prices,see unit;text;year
+consumption,soviet,1,60,0,core,ussr_consumption,page;see unit;text
+demography,comparative_or_international,10,90418,870,core,wdi_demography;wpp_structure;wpp_change;wpp_fertility;wpp_deaths,see unit;text;year
+demography,russian_regional_or_municipal,8,246439,24729,municipal,mun_population;mun_average_population;mun_deaths;mun_births;mun_migration,see unit;text;year
+demography,soviet,13,3483,146,core;yearbooks,ussr_age;ussr_life_expectancy;ussr_population;ussr_population_mix;ussr_vital_rates,category;code;date;ordinal;page;see unit
+demography,standalone_pilot,1,240,0,standalone_pilot,wdi_life_expectancy,code;text;year;years
+economy,comparative_or_international,9,81736,53140,core,wdi_economy;mpd_east;ebrd_transition;bis_policy_daily;bis_policy,see unit;text;year
+economy,soviet,2,98,0,core,ussr_economy;ussr_accounts_1990,page;see unit;text
+education,comparative_or_international,1,2695,1841,core,wdi_education,see unit;text;year
+education,soviet,1,36,0,core,ussr_education,page;see unit;text
+environment,comparative_or_international,1,3424,356,core,wdi_environment,see unit;text;year
+environment,soviet,1,24,0,core,ussr_environment,page;see unit;text
+healthcare,comparative_or_international,1,3723,813,core,wdi_healthcare,see unit;text;year
+healthcare,soviet,1,48,0,core,ussr_healthcare,page;see unit;text
+housing,comparative_or_international,2,7888,1128,core,wdi_housing;bis_property,see unit;text;year
+housing,soviet,1,36,0,core,ussr_housing,page;see unit;text
+industry,comparative_or_international,1,3232,548,core,wdi_industry,see unit;text;year
+industry,soviet,5,279,1,core,ussr_industry;ussr_republic_output;ussr_power_republic;ussr_electricity;ussr_metals,ordinal;page;see unit;text;year
+labor,comparative_or_international,1,5159,133,core,wdi_labor,see unit;text;year
+labor,soviet,1,89,0,core,ussr_labor,page;see unit;text
+nationalities,comparative_or_international,1,432,0,core,est_ethnicity,see unit;text;year
+nationalities,russian_regional_or_municipal,2,631,6,core,rus_ethnicity_2010;rus_ethnicity_2021,ordinal;see unit;text;year
+nationalities,soviet,1,524,0,core,ussr_nationalities,ordinal;page;see unit;text
+regional,russian_regional_or_municipal,61,2680807,337009,core;regional,rus_regions_01;rus_regions_02;rus_regions_03;rus_regions_04;rus_regions_05,see unit;text;year
+representation,soviet,1,154,2,yearbooks,su_deputies_1987,ordinal;see unit;text;year
+social protection,soviet,1,80,0,yearbooks,su_pensions_1991,ordinal;see unit;text;year
+trade,comparative_or_international,1,4167,369,core,wdi_trade,see unit;text;year
+trade,russian_regional_or_municipal,1,10035,0,core,rus_trade_partners,see unit;text;year
+trade,soviet,4,645,0,core,ussr_foreign_flows;ussr_trade;ussr_trade_partners;ussr_trade_1990,page;see unit;text;year
+transport,comparative_or_international,1,2932,848,core,wdi_transport,see unit;text;year
+transport,soviet,2,78,0,core,ussr_transport;ussr_passengers,page;see unit;text

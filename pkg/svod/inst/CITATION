@@ -1,0 +1,9 @@
+bibentry(
+  bibtype = "Manual",
+  title = paste("svod", meta$Title, sep = ": "),
+  author = person("Markuss", "Saule"),
+  year = "2026",
+  note = paste0("R package version ", meta$Version,
+                ". Cite individual datasets separately with svod_cite()."),
+  url = "https://github.com/msaule/svod"
+)

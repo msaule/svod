@@ -1,0 +1,72 @@
+{
+  "fields": [
+    {
+      "name": "entity_id",
+      "ordinal": 1,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "Edition specific geographic code",
+      "unit": "code"
+    },
+    {
+      "name": "level",
+      "ordinal": 2,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "Reporting level",
+      "unit": "category"
+    },
+    {
+      "name": "name_en",
+      "ordinal": 3,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "English editorial label",
+      "unit": "text"
+    },
+    {
+      "name": "name_ru",
+      "ordinal": 4,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "Russian label",
+      "unit": "text"
+    },
+    {
+      "name": "reference_date",
+      "ordinal": 5,
+      "logical_type": "date",
+      "nullable": false,
+      "definition_en": "Observation instant",
+      "unit": "date"
+    },
+    {
+      "name": "basis",
+      "ordinal": 6,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "Measurement basis",
+      "unit": "category"
+    },
+    {
+      "name": "population_thousands",
+      "ordinal": 7,
+      "logical_type": "integer",
+      "nullable": false,
+      "definition_en": "Population in thousands",
+      "unit": "thousand persons"
+    },
+    {
+      "name": "source_page",
+      "ordinal": 8,
+      "logical_type": "integer",
+      "nullable": false,
+      "definition_en": "Printed page number",
+      "unit": "page"
+    }
+  ],
+  "primary_key": [
+    "entity_id",
+    "reference_date"
+  ]
+}

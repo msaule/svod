@@ -1,0 +1,59 @@
+</nav>
+<p>Type words to search across fields. Use the dropdowns for exact matches. A dash marks a blank. Search by municipality or eight-digit OKTMO code. Use the region and year selectors to narrow the results.</p>
+<form onsubmit="return false" id="controls">
+<input type="search" id="q" aria-label="Search rows" placeholder="Search rows">
+<button type="reset">Reset filters</button>
+</form>
+<div class="paging"><button id="prev">Previous</button><button id="next">Next</button>
+<output id="count" aria-live="polite"></output></div>
+<div id="wrap" role="region" aria-label="Scrollable data" tabindex="0"><table><caption>@@TITLE@@</caption><thead><tr>@@HEADERS@@</tr></thead><tbody id="body"></tbody></table></div>
+</main>
+<script>
+const columns=@@COLUMNS@@,words=@@WORDS@@,data=@@DATA@@;
+const lower=words.map(w=>w.toLowerCase()),get=id=>document.getElementById(id);
+let rows=data,start=0;
+const filters=[];
+function draw(){
+ const body=get('body');body.replaceChildren();
+ for(const r of rows.slice(start,start+40)){
+  const tr=body.insertRow();
+  for(const i of r){
+   const cell=tr.insertCell(),value=words[i];
+   cell.textContent=value;
+   if(!value)cell.setAttribute('aria-label','Blank');
+   if(/[А-Яа-яЁё]/.test(value))cell.lang='ru';
+  }
+ }
+ get('count').textContent=(rows.length?start+1:0)+'–'+Math.min(start+40,rows.length)+' of '+rows.length;
+ get('prev').disabled=start===0;get('next').disabled=start+40>=rows.length;
+ get('wrap').scrollTop=0;
+}
+function apply(){
+ const terms=get('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ const criteria=filters.filter(f=>f.sel.value!=='').map(f=>[f.idx,Number(f.sel.value)]);
+ rows=data.filter(r=>criteria.every(([i,v])=>r[i]===v)&&terms.every(t=>r.some(i=>lower[i].includes(t))));
+ start=0;draw();
+}
+for(const name of ['year','period','reference_date','country','region','territory','level','category','measure','measure_ru','unit_ru','status']){
+ const idx=columns.indexOf(name);if(idx<0)continue;
+ const unique=Array.from(new Set(data.map(r=>r[idx])));
+ if(unique.length<2||unique.length>300)continue;
+ const sel=document.createElement('select'),label=document.createElement('label');
+ sel.id='filter_'+name;
+ const title=name.replaceAll('_',' ');
+ label.textContent=title.charAt(0).toUpperCase()+title.slice(1);
+ sel.add(new Option('All',''));
+ unique.sort((a,b)=>words[a].localeCompare(words[b],'ru',{numeric:true}));
+ for(const i of unique){
+  const option=new Option(words[i]||'Blank',String(i));
+  if(/[А-Яа-яЁё]/.test(words[i]))option.lang='ru';
+  sel.add(option);
+ }
+ label.append(sel);get('controls').append(label);sel.onchange=apply;filters.push({sel,idx});
+}
+get('controls').onreset=()=>setTimeout(apply);
+get('q').oninput=apply;
+get('next').onclick=()=>{start+=40;draw()};
+get('prev').onclick=()=>{start-=40;draw()};
+draw()
+</script></body></html>

@@ -1,0 +1,24 @@
+Package: svod
+Title: Soviet and Russian Research Data Archive
+Version: 0.3.0
+Authors@R: person("Markuss", "Saule", role = c("aut", "cre"),
+    email = "markusstomas@gmail.com")
+Description: Provides six curated Soviet, Russian regional, electoral,
+    and post-Soviet comparative research datasets (1913-2025) alongside
+    one-line, SHA-256-verified retrieval and local caching for 145 extended
+    tabular releases (3.59 million observations). Includes offline search
+    across 3,135 regional indicators, Cyrillic/OKTMO region matching,
+    nested-territory deduplication, vintage revision comparison, municipal
+    panel assembly, archival errata forensics, and portable release
+    verification.
+License: MIT + file LICENSE
+URL: https://github.com/msaule/svod, https://msaule.github.io/svod/
+BugReports: https://github.com/msaule/svod/issues
+Encoding: UTF-8
+LazyData: true
+Depends: R (>= 4.2.0)
+Imports: jsonlite, openssl, tools, utils
+Suggests: testthat (>= 3.0.0), knitr, rmarkdown
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.0.0

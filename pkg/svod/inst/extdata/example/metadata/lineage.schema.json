@@ -1,0 +1,67 @@
+{
+  "fields": [
+    {
+      "name": "obs_id",
+      "ordinal": 1,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "obs id",
+      "unit": null
+    },
+    {
+      "name": "input_id",
+      "ordinal": 2,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "input id",
+      "unit": null
+    },
+    {
+      "name": "input_kind",
+      "ordinal": 3,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "input kind",
+      "unit": null
+    },
+    {
+      "name": "edition_id",
+      "ordinal": 4,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "edition id",
+      "unit": null
+    },
+    {
+      "name": "source_locator",
+      "ordinal": 5,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "source locator",
+      "unit": null
+    },
+    {
+      "name": "operation_id",
+      "ordinal": 6,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "operation id",
+      "unit": null
+    },
+    {
+      "name": "role",
+      "ordinal": 7,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "role",
+      "unit": null
+    }
+  ],
+  "primary_key": [
+    "obs_id",
+    "input_kind",
+    "input_id",
+    "operation_id",
+    "role"
+  ]
+}

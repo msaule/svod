@@ -1,0 +1,7 @@
+"obs_id","input_id","input_kind","edition_id","source_locator","operation_id","role"
+"T00_2000-01-01","cell_T00_2000-01-01","cell","example-1","fixture row 1","copy","value"
+"T00_2010-01-01","cell_T00_2010-01-01","cell","example-1","fixture row 2","copy","value"
+"T01_2000-01-01","cell_T01_2000-01-01","cell","example-1","fixture row 3","copy","value"
+"T01_2010-01-01","cell_T01_2010-01-01","cell","example-1","fixture row 4","copy","value"
+"T02_2000-01-01","cell_T02_2000-01-01","cell","example-1","fixture row 5","copy","value"
+"T02_2010-01-01","cell_T02_2010-01-01","cell","example-1","fixture row 6","copy","value"

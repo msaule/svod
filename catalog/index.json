@@ -1,0 +1,44 @@
+{
+  "snapshot": "2026-12-13",
+  "visibility": "local",
+  "entries": [
+    {
+      "id": "example_population",
+      "version": "0.1.1",
+      "access": "fixture",
+      "sha256": "319504f72f1c6cef578800650d42fefb2cc3d8e4432fa128d7984d2b37068be8",
+      "en": "Example population",
+      "ru": "Учебный пример",
+      "en_note": "A fictional total and two regions, measured in thousands. Compare growth over ten years.",
+      "ru_note": "Вымышленные данные в тысячах человек. Сравните прирост в двух регионах за десять лет."
+    },
+    {
+      "id": "ussr_population",
+      "version": "0.1.1",
+      "access": "metadata",
+      "en": "Population of the Soviet republics",
+      "ru": "Численность населения союзных республик",
+      "en_note": "One row per territory and date. The USSR and 15 republics, 1979, 1989 and 1990. Independent transcription and rights review pending.",
+      "ru_note": "По территориям и датам. СССР и 15 республик в 1979, 1989 и 1990 годах. Необходимы независимая сверка и проверка прав.",
+      "url": "https://istmat.org/node/19967"
+    },
+    {
+      "id": "wdi_life_expectancy",
+      "version": "0.1.1",
+      "access": "metadata",
+      "en": "Life expectancy in eight countries",
+      "ru": "Ожидаемая продолжительность жизни в восьми странах",
+      "en_note": "One estimate per country and year from 1990 through 2019. World Bank indicator SP.DYN.LE00.IN. Provider credit review pending.",
+      "ru_note": "Годовые оценки по странам за 1990–2019 годы. Индикатор Всемирного банка SP.DYN.LE00.IN. Требуется проверка атрибуции.",
+      "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN"
+    },
+    {
+      "id": "ru_elections",
+      "access": "planned",
+      "en": "Reported Russian election returns",
+      "ru": "Официальные итоги выборов в России",
+      "en_note": "Proposed comparison of precinct returns and separately reported online aggregates. Scope and rights under review.",
+      "ru_note": "Планируется сравнение участковых итогов и отдельно публикуемых сводных данных электронного голосования. Охват и права уточняются."
+    }
+  ]
+}

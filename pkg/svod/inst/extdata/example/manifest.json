@@ -1,0 +1,223 @@
+{
+  "dataset_id": "example_population",
+  "version": "0.1.1",
+  "schema_version": "1.0.0",
+  "min_reader_version": "0.1.0",
+  "title_en": "Example population",
+  "summary_en": "Fictional teaching fixture",
+  "collection": "examples",
+  "grain": "entity and reference date",
+  "scope": "One fictional total and two fictional children",
+  "publication_utc": null,
+  "release_status": "candidate",
+  "persistent_id": null,
+  "landing_url": null,
+  "edition_ids": [
+    "example-1"
+  ],
+  "coverage": {
+    "period_label": "2000 and 2010",
+    "geography_label": "Invented",
+    "exclusions": []
+  },
+  "methodology": "Synthetic census counts in thousands",
+  "citation_text": "Synthetic example population 0.1.1",
+  "upstream_citations": [],
+  "license_id": "local-only",
+  "rights_summary": "Local demonstration only",
+  "change_summary": "Refreshed build metadata for shared release writer",
+  "build_commit": null,
+  "environment_digest": "cd4b58df8a0d53a24d7e1ba942bb70639e734fefdf883c5a219a6f0ac122bce0",
+  "validation_path": "validation.json",
+  "resources": [
+    {
+      "resource_id": "observations_schema",
+      "role": "schema",
+      "path": "metadata/schema.json",
+      "media_type": "application/json",
+      "bytes": 1590,
+      "sha256": "eda9ab9345c4a6166740389773cad8ed76b67436899bee50cf59677be5ec7159"
+    },
+    {
+      "resource_id": "observations",
+      "role": "primary",
+      "path": "data/observations.csv",
+      "media_type": "text/csv",
+      "bytes": 492,
+      "sha256": "eb1194d1d9e2e07e82f4d56afb0c9103248d9f3314f53af154f9cff8a8d55fc8",
+      "row_count": 6,
+      "primary_key": [
+        "entity_id",
+        "reference_date"
+      ],
+      "schema_path": "metadata/schema.json"
+    },
+    {
+      "resource_id": "codebook_schema",
+      "role": "schema",
+      "path": "metadata/codebook.schema.json",
+      "media_type": "application/json",
+      "bytes": 1623,
+      "sha256": "3dfb711a5f8c3a855074db5cbd14bfb824123ea10aba6565e05c17837422dd49"
+    },
+    {
+      "resource_id": "codebook",
+      "role": "codebook",
+      "path": "metadata/codebook.csv",
+      "media_type": "text/csv",
+      "bytes": 933,
+      "sha256": "22f8cee2a6a788a11ec005be2659b76e064260388c50802f8d391aced308191d",
+      "row_count": 8,
+      "primary_key": [
+        "field_name"
+      ],
+      "schema_path": "metadata/codebook.schema.json"
+    },
+    {
+      "resource_id": "sources_schema",
+      "role": "schema",
+      "path": "metadata/sources.schema.json",
+      "media_type": "application/json",
+      "bytes": 1815,
+      "sha256": "6586f08efa7ab5805be12271aa996e9663d3092ef88f26c7a81a7c5be0b18f5e"
+    },
+    {
+      "resource_id": "sources",
+      "role": "source",
+      "path": "metadata/sources.csv",
+      "media_type": "text/csv",
+      "bytes": 274,
+      "sha256": "87b321a7f50f96a19ce1b3f32974ef47dc38136025333f4db682d84ceb149047",
+      "row_count": 1,
+      "primary_key": [
+        "edition_id"
+      ],
+      "schema_path": "metadata/sources.schema.json"
+    },
+    {
+      "resource_id": "lineage_schema",
+      "role": "schema",
+      "path": "metadata/lineage.schema.json",
+      "media_type": "application/json",
+      "bytes": 1330,
+      "sha256": "bf769b1aa038e26e6ceedf5f8dacef42b7602cc573f23b867c6a7586a9cbce4f"
+    },
+    {
+      "resource_id": "lineage",
+      "role": "lineage",
+      "path": "metadata/lineage.csv",
+      "media_type": "text/csv",
+      "bytes": 619,
+      "sha256": "caae97a6b86d625891f7213b983cfe286f0f3135eb9024f32c674147c7668a06",
+      "row_count": 6,
+      "primary_key": [
+        "obs_id",
+        "input_kind",
+        "input_id",
+        "operation_id",
+        "role"
+      ],
+      "schema_path": "metadata/lineage.schema.json"
+    },
+    {
+      "resource_id": "coverage_schema",
+      "role": "schema",
+      "path": "metadata/coverage.schema.json",
+      "media_type": "application/json",
+      "bytes": 745,
+      "sha256": "8bd24aca2b97ddc74f181bfc792707cfc90f6624adff512f921445f5f7f71075"
+    },
+    {
+      "resource_id": "coverage",
+      "role": "coverage",
+      "path": "metadata/coverage.csv",
+      "media_type": "text/csv",
+      "bytes": 226,
+      "sha256": "d1807b16f6596b8648ec879fd94eab9439960720fd1a1136f8ed508ce1efc28c",
+      "row_count": 6,
+      "primary_key": [
+        "unit_id",
+        "period_id"
+      ],
+      "schema_path": "metadata/coverage.schema.json"
+    },
+    {
+      "resource_id": "lookup_schema",
+      "role": "schema",
+      "path": "metadata/lookup.schema.json",
+      "media_type": "application/json",
+      "bytes": 769,
+      "sha256": "c41dfe42ea2ec5f2aca7592b672b172bf2ed3417b444b6a442b8d16dc35ca58e"
+    },
+    {
+      "resource_id": "lookup",
+      "role": "lookup",
+      "path": "metadata/lookup.csv",
+      "media_type": "text/csv",
+      "bytes": 396,
+      "sha256": "85554fed07f9074bf60d12a0d857cbebbde25415369700ee8d6f11f332eec56d",
+      "row_count": 6,
+      "primary_key": [
+        "entity_id",
+        "reference_date"
+      ],
+      "schema_path": "metadata/lookup.schema.json"
+    },
+    {
+      "resource_id": "readme",
+      "role": "documentation",
+      "path": "README.md",
+      "media_type": "text/markdown",
+      "bytes": 473,
+      "sha256": "746a215e02e659ea445f20aa7c418646df54f28de4ce0f946e1f06e5b31a1ae3"
+    },
+    {
+      "resource_id": "citation",
+      "role": "citation",
+      "path": "CITATION.bib",
+      "media_type": "application/x-bibtex",
+      "bytes": 119,
+      "sha256": "6e6faf1aaa259f7b656dec541f8aafc46a0dc8c7794a24c871d8817079c7a451"
+    },
+    {
+      "resource_id": "license",
+      "role": "license",
+      "path": "LICENSE.txt",
+      "media_type": "text/plain",
+      "bytes": 61,
+      "sha256": "701470a4022add0abd51a61673cc5adb0f09730524b36e5237e6f421264887a0"
+    },
+    {
+      "resource_id": "credit",
+      "role": "attribution",
+      "path": "ATTRIBUTION.md",
+      "media_type": "text/markdown",
+      "bytes": 68,
+      "sha256": "d90635e07e374ebdec866318abcc5be4fd30a43d25afb532767302adadb835c4"
+    },
+    {
+      "resource_id": "changes",
+      "role": "documentation",
+      "path": "CHANGELOG.md",
+      "media_type": "text/markdown",
+      "bytes": 81,
+      "sha256": "27e18c989569da2969be1c087a0d44cb39ba7e837bf4aaf0cf313e40a75158b6"
+    },
+    {
+      "resource_id": "environment",
+      "role": "environment",
+      "path": "metadata/environment.txt",
+      "media_type": "text/plain",
+      "bytes": 108,
+      "sha256": "cd4b58df8a0d53a24d7e1ba942bb70639e734fefdf883c5a219a6f0ac122bce0"
+    },
+    {
+      "resource_id": "validation",
+      "role": "validation",
+      "path": "validation.json",
+      "media_type": "application/json",
+      "bytes": 1118,
+      "sha256": "7fdb4dd5f6876fbb6f1b7553cd37a90c337cbef1bd1ca268e953acb006caf3e0"
+    }
+  ]
+}

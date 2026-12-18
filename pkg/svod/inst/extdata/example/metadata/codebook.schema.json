@@ -1,0 +1,79 @@
+{
+  "fields": [
+    {
+      "name": "field_name",
+      "ordinal": 1,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "field name",
+      "unit": null
+    },
+    {
+      "name": "ordinal",
+      "ordinal": 2,
+      "logical_type": "integer",
+      "nullable": false,
+      "definition_en": "ordinal",
+      "unit": null
+    },
+    {
+      "name": "logical_type",
+      "ordinal": 3,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "logical type",
+      "unit": null
+    },
+    {
+      "name": "nullable",
+      "ordinal": 4,
+      "logical_type": "boolean",
+      "nullable": false,
+      "definition_en": "nullable",
+      "unit": null
+    },
+    {
+      "name": "definition_en",
+      "ordinal": 5,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "definition en",
+      "unit": null
+    },
+    {
+      "name": "label_original",
+      "ordinal": 6,
+      "logical_type": "string",
+      "nullable": true,
+      "definition_en": "label original",
+      "unit": null
+    },
+    {
+      "name": "unit",
+      "ordinal": 7,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "unit",
+      "unit": null
+    },
+    {
+      "name": "missing_policy",
+      "ordinal": 8,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "missing policy",
+      "unit": null
+    },
+    {
+      "name": "notes",
+      "ordinal": 9,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "notes",
+      "unit": null
+    }
+  ],
+  "primary_key": [
+    "field_name"
+  ]
+}

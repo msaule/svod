@@ -1,0 +1,87 @@
+{
+  "fields": [
+    {
+      "name": "edition_id",
+      "ordinal": 1,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "edition id",
+      "unit": null
+    },
+    {
+      "name": "source_id",
+      "ordinal": 2,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "source id",
+      "unit": null
+    },
+    {
+      "name": "title_original",
+      "ordinal": 3,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "title original",
+      "unit": null
+    },
+    {
+      "name": "title_en",
+      "ordinal": 4,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "title en",
+      "unit": null
+    },
+    {
+      "name": "publisher",
+      "ordinal": 5,
+      "logical_type": "string",
+      "nullable": true,
+      "definition_en": "publisher",
+      "unit": null
+    },
+    {
+      "name": "publication_year",
+      "ordinal": 6,
+      "logical_type": "integer",
+      "nullable": true,
+      "definition_en": "publication year",
+      "unit": null
+    },
+    {
+      "name": "locator",
+      "ordinal": 7,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "locator",
+      "unit": null
+    },
+    {
+      "name": "citation",
+      "ordinal": 8,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "citation",
+      "unit": null
+    },
+    {
+      "name": "rights_summary",
+      "ordinal": 9,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "rights summary",
+      "unit": null
+    },
+    {
+      "name": "accessed_date",
+      "ordinal": 10,
+      "logical_type": "date",
+      "nullable": true,
+      "definition_en": "accessed date",
+      "unit": null
+    }
+  ],
+  "primary_key": [
+    "edition_id"
+  ]
+}

@@ -1,0 +1,5 @@
+field_name,ordinal,logical_type,nullable,definition_en,label_original,unit,missing_policy,notes
+iso3,1,string,false,Provider country identifier,countryiso3code,code,required,Historical series may be retrospective
+country,2,string,false,Provider country label,country.value,text,required,Display only
+year,3,integer,false,Calendar year,date,year,required,Annual series
+life_expectancy,4,number,false,Life expectancy at birth for both sexes,SP.DYN.LE00.IN,years,required,Period estimate from provider

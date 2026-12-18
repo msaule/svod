@@ -1,0 +1,102 @@
+---
+title: "Soviet and Russian research workflows with svod"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Soviet and Russian research workflows with svod}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+`svod` ships six curated historical and modern datasets offline inside the
+package (`ussr_century`, `ussr_republics`, `post_soviet_transition`,
+`russia_regions_core`, `russia_elections`, and `svod_regions_dict`) and
+provides one-line, SHA-256-verified retrieval (`svod_get()`) for 145 extended
+Soviet, Russian regional, municipal, electoral, monetary, and comparative
+tables (3.59 million observations).
+
+## 1. A century of Soviet macro output (1913-1987, reported vs plan)
+
+`ussr_century` preserves 1987 plan targets separately from realized historical
+observations via the `basis` column (`"reported"` vs `"plan"`), with explicit
+`missing_reason` codes for missing cells.
+
+```{r}
+library(svod)
+steel <- subset(ussr_century, measure_en == "Crude steel output" & basis == "reported")
+steel[, c("year", "value", "unit")]
+```
+
+## 2. Soviet Union republic growth (1979-1989)
+
+Always exclude the union total (`entity_level == "union"`) before summing
+republics, and keep the 1990 start-of-year estimate separate from census dates.
+
+```{r}
+pop <- subset(ussr_republics, dataset_id == "ussr_population")
+p79 <- subset(pop, period == "1979-01-17" & entity_level == "republic")
+p89 <- subset(pop, period == "1989-01-12" & entity_level == "republic")
+m <- merge(p79[, c("name_en", "value")], p89[, c("name_en", "value")],
+           by = "name_en", suffixes = c("_1979", "_1989"))
+m$added_thousands <- m$value_1989 - m$value_1979
+m$growth_pct <- round(100 * m$added_thousands / m$value_1979, 1)
+head(m[order(-m$growth_pct), ], 5)
+```
+
+## 3. Post-Soviet demographic shock and recovery (1990-2025)
+
+```{r}
+sub <- subset(post_soviet_transition,
+              iso3 %in% c("RUS", "EST", "POL", "UKR") & year %in% c(1990, 1994, 2005, 2019))
+sub[, c("iso3", "year", "life_expectancy", "gdp_per_capita_maddison")]
+```
+
+## 4. Russian regions without double-counting nested okrugs
+
+Raw Russian regional files include both combined oblasts (Tyumen with KhMAO
+and YaNAO; Arkhangelsk with Nenets AO) and their constituent parts.
+`svod_dedupe_regions()` removes double-counted parent rows in one line, and
+`svod_match_regions()` resolves English/Cyrillic/OKTMO/ISO/Soviet labels
+without silent fuzzy matching.
+
+```{r}
+r2023 <- subset(russia_regions_core, year == 2023)
+clean2023 <- svod_dedupe_regions(r2023, nested = "exclude_parents")
+c(raw_rows = nrow(r2023), deduped_rows = nrow(clean2023),
+  grp_trillion_rub = round(sum(clean2023$grp_million_rub, na.rm = TRUE) / 1e6, 2))
+
+svod_match_regions(c("Moscow", "01000000", "Tatarstan", "RSFSR"), to = "name_en")
+```
+
+## 5. Russian national elections (2000-2024)
+
+`russia_elections` summarizes over 1.045 million precinct records across all
+11 national presidential and Duma contests while keeping online remote voting
+strictly separate from precinct totals.
+
+```{r}
+pres <- subset(russia_elections, election_type == "presidential" & voting_mode == "offline_precincts")
+aggregate(cbind(registered_voters, ballots_cast) ~ year, data = pres, FUN = sum)
+```
+
+## 6. Searching all 145 tables, archival errata, and one-line retrieval
+
+```{r}
+svod_search("pensions")[, c("dataset_id", "title_en", "period", "rows")]
+svod_errata("su_territories_1991")[, c("erratum_id", "territory", "kind")]
+```
+
+To fetch any of the 145 full datasets (automatically SHA-256 verified and cached
+in `svod_cache_dir()`), run:
+
+```r
+births <- svod_get("mun_births", years = 2018:2023)
+svod_cite(births)
+```
+
+For reproducible local verification of a standalone portable release directory,
+`svod_open()` remains available offline:
+
+```{r}
+rel <- svod_open(system.file("extdata", "example", package = "svod"))
+svod_cite(rel)
+```

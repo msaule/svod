@@ -1,0 +1,7 @@
+"entity_id","level","name_en","name_ru","reference_date","basis","population_thousands","source_page"
+"T00","union","Example total","Итого","2000-01-01","census",100,1
+"T00","union","Example total","Итого","2010-01-01","census",110,1
+"T01","republic","North","Север","2000-01-01","census",60,1
+"T01","republic","North","Север","2010-01-01","census",63,1
+"T02","republic","South","Юг","2000-01-01","census",40,1
+"T02","republic","South","Юг","2010-01-01","census",47,1

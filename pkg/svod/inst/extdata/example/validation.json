@@ -1,0 +1,26 @@
+{
+  "dataset_id": "example_population",
+  "version": "0.1.1",
+  "input_digests": {
+    "curation/build.R": "0515617eaf926aa2c4274fc717ce5a8ba234470c8944764e8259156b08be8cc7",
+    "curation/validate.R": "a3a875ce677d6dd56099a76f8c4bee3e4dcbe8acd5ee6cf19daaf4ab3eb3f43b",
+    "curation/_targets.R": "b55998b86070a35b276cd3af7d357234b6b678989de866b29a99d840709d06ca",
+    "curation/renv.lock": "a0895120c17c2cbfee4580e60aa0cd4c7f750eb7d3b589acbd9f4303022bb06c",
+    "schemas/manifest.json": "b98825bb5f241fc8a2984e1c9343bda47f14767dbc300d8a93c67819b8de686e",
+    "curation/run.R": "932562c962615408bdd072c7ff6d4e78e63f84c941d29273f6a0348e8f8c45e3",
+    "schemas/population.csv": "8827ec495d902a55843f57ec6681a89f7df9dd221bee807e8fcfcd2411eb3673",
+    "fixtures/example_population.csv": "836f14f5d474765557680c4765227f180036e3d4d35fb4f3b24054ce2ff21ce6"
+  },
+  "checks": [
+    {
+      "check_id": "fixture_cells",
+      "layer": "curation",
+      "expected": 6,
+      "observed": 6,
+      "outcome": "pass",
+      "evidence_locator": "data/observations.csv"
+    }
+  ],
+  "review_state": "local_only",
+  "exclusions": []
+}

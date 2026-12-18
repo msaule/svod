@@ -1,0 +1,40 @@
+{
+  "fields": [
+    {
+      "name": "unit_id",
+      "ordinal": 1,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "unit id",
+      "unit": null
+    },
+    {
+      "name": "period_id",
+      "ordinal": 2,
+      "logical_type": "date",
+      "nullable": false,
+      "definition_en": "period id",
+      "unit": null
+    },
+    {
+      "name": "status",
+      "ordinal": 3,
+      "logical_type": "string",
+      "nullable": false,
+      "definition_en": "status",
+      "unit": null
+    },
+    {
+      "name": "reason",
+      "ordinal": 4,
+      "logical_type": "string",
+      "nullable": true,
+      "definition_en": "reason",
+      "unit": null
+    }
+  ],
+  "primary_key": [
+    "unit_id",
+    "period_id"
+  ]
+}

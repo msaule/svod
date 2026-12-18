@@ -1,0 +1,8 @@
+print(.libPaths())
+stopifnot(!any(c("testthat","knitr","rmarkdown","roxygen2","targets") %in% rownames(installed.packages())))
+source("smoke.R")
+p <- normalizePath("\u042e\u0433 release")
+d <- svod_open(p,Sys.getenv("SVOD_PIN"))
+stopifnot(d$verification=="pinned",identical(svod_get(d),x))
+print(svod_get(d,columns="name_ru"))
+print(sessionInfo())

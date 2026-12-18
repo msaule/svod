@@ -1,0 +1,12 @@
+library(svod)
+print(getRversion())
+stopifnot(getRversion()=="4.2.0",packageVersion("svod")=="0.1.2")
+local({
+testthat::local_edition(3)
+r <- testthat::test_dir("pkg/svod/tests/testthat",package="svod",load_package="installed",stop_on_failure=TRUE,reporter="summary")
+x <- as.data.frame(r)
+print(x[c("test","failed","skipped","error","passed")])
+stopifnot(sum(x$passed)>=35,!any(x$skipped),!any(x$error),!any(x$failed))
+})
+if ("--research" %in% commandArgs(TRUE)) source("curation/replicate.R")
+print(sessionInfo())
