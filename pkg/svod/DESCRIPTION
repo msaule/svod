@@ -12,7 +12,7 @@ Description: Provides six curated Soviet, Russian regional, electoral,
     panel assembly, archival errata forensics, and portable release
     verification.
 License: MIT + file LICENSE
-URL: https://github.com/msaule/svod, https://msaule.github.io/svod/
+URL: https://github.com/msaule/svod, https://msaule.dev/svod/
 BugReports: https://github.com/msaule/svod/issues
 Encoding: UTF-8
 LazyData: true

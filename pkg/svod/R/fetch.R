@@ -94,10 +94,26 @@ fetch_verified_asset <- function(dataset_id, asset_name, expected_sha, cache_dir
     if (!isTRUE(quiet)) {
       message("Fetching ", dataset_id, " (", asset_name, ") ...")
     }
-    dl_ok <- tryCatch({
-      status <- utils::download.file(url, destfile = tmp, mode = "wb", quiet = TRUE)
-      identical(as.integer(status), 0L) && file.exists(tmp)
-    }, error = function(e) FALSE, warning = function(w) FALSE)
+    download_once <- function() {
+      user_method <- getOption("download.file.method")
+      if (is.null(user_method) && nzchar(Sys.which("curl"))) {
+        ok_curl <- tryCatch({
+          status <- utils::download.file(
+            url, destfile = tmp, method = "curl",
+            extra = c("-L", "--fail", "--connect-timeout", "20", "--max-time", "180"),
+            mode = "wb", quiet = TRUE
+          )
+          identical(as.integer(status), 0L) && file.exists(tmp) && file.info(tmp)$size > 0
+        }, error = function(e) FALSE, warning = function(w) FALSE)
+        if (isTRUE(ok_curl)) return(TRUE)
+        if (file.exists(tmp)) unlink(tmp)
+      }
+      tryCatch({
+        status <- utils::download.file(url, destfile = tmp, mode = "wb", quiet = TRUE)
+        identical(as.integer(status), 0L) && file.exists(tmp) && file.info(tmp)$size > 0
+      }, error = function(e) FALSE, warning = function(w) FALSE)
+    }
+    dl_ok <- download_once()
     if (!isTRUE(dl_ok)) {
       fail("network",
            paste0("Could not retrieve '", asset_name, "' from ", base,
