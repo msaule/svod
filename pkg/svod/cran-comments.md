@@ -1,9 +1,15 @@
+## Resubmission
+
+This is a resubmission addressing the CRAN incoming pretest feedback for `svod 0.3.0`:
+
+* Renamed `inst/extdata/example/CITATION.bib` to `inst/extdata/example/reference.bib` (updating the fixture's `manifest.json` and `checksums.sha256` accordingly) to eliminate the non-standard CITATION file NOTE while keeping the bundled `svod_open()` verification fixture intact. Package-level citation metadata remains in `inst/CITATION`.
+* Single-quoted technical acronyms (`'SHA-256'`, `'OKTMO'`) and replaced `deduplication` with `double-count removal` in `DESCRIPTION`.
+
 ## R CMD check results
 
-0 errors | 0 warnings | 2 notes
+0 errors | 0 warnings | 1 note
 
 * `New submission` — first CRAN submission of `svod`.
-* `Found the following CITATION file in a non-standard place: inst/extdata/example/CITATION.bib` — this file is part of the six-row synthetic portable release directory (`inst/extdata/example/`) verified byte-for-byte by `svod_open()` against its bundled `checksums.sha256` manifest. Package-level citation metadata is properly provided in `inst/CITATION`.
 
 ## Test environments
 

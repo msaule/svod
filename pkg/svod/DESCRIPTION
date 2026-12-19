@@ -5,12 +5,12 @@ Authors@R: person("Markuss", "Saule", role = c("aut", "cre"),
     email = "markusstomas@gmail.com")
 Description: Provides six curated Soviet, Russian regional, electoral,
     and post-Soviet comparative research datasets (1913-2025) alongside
-    one-line, SHA-256-verified retrieval and local caching for 145 extended
-    tabular releases (3.59 million observations). Includes offline search
-    across 3,135 regional indicators, Cyrillic/OKTMO region matching,
-    nested-territory deduplication, vintage revision comparison, municipal
-    panel assembly, archival errata forensics, and portable release
-    verification.
+    one-line retrieval with 'SHA-256' digest verification and local
+    caching for 145 extended tabular releases (3.59 million observations).
+    Includes offline search across 3,135 regional indicators, Cyrillic and
+    'OKTMO' region matching, nested-territory double-count removal, vintage
+    revision comparison, municipal panel assembly, archival errata
+    forensics, and portable release verification.
 License: MIT + file LICENSE
 Copyright: file inst/COPYRIGHTS
 URL: https://github.com/msaule/svod, https://msaule.dev/svod/

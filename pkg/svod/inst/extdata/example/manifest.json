@@ -174,7 +174,7 @@
     {
       "resource_id": "citation",
       "role": "citation",
-      "path": "CITATION.bib",
+      "path": "reference.bib",
       "media_type": "application/x-bibtex",
       "bytes": 119,
       "sha256": "6e6faf1aaa259f7b656dec541f8aafc46a0dc8c7794a24c871d8817079c7a451"

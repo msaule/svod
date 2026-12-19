@@ -239,3 +239,13 @@ Owner requested both Soviet and modern data across 13 domains. Added curation/ex
 - **External uploads (with explicit maintainer authorization):**
   - Uploaded `svod_0.3.0.tar.gz` (245,268 bytes, SHA-256 `43cdd383df784152c2fa0274acbeb5bb0c9dee8ad8dd6b0de20c032628604d5c`) to `ftp://win-builder.r-project.org/R-devel/svod_0.3.0.tar.gz` (`WIN-BUILDER UPLOAD OK`).
   - Submitted `svod_0.3.0.tar.gz` + `pkg/svod/cran-comments.md` to CRAN via `devtools:::upload_cran()` (`Package submission successful`); awaiting maintainer email confirmation link at `markusstomas@gmail.com`.
+
+### 2026-12-19 | CRAN incoming pretest fix & resubmission (svod 0.3.0)
+
+- **Incoming pretest findings resolved:** CRAN incoming pretest (`svod_0.3.0_20261219_011702`) passed with 0 errors and 0 warnings on both Windows and Debian `r-devel`, bouncing only on the non-standard `inst/extdata/example/CITATION.bib` NOTE and 3 `DESCRIPTION` spellcheck flags (`OKTMO`, `SHA`, `deduplication`).
+  - Renamed `pkg/svod/inst/extdata/example/CITATION.bib` to `reference.bib` (identical bytes, updated `manifest.json` and recomputed `checksums.sha256` with LF endings).
+  - Updated `pkg/svod/DESCRIPTION` (`'SHA-256' digest verification`, `Cyrillic and 'OKTMO'`, `nested-territory double-count removal`) and `pkg/svod/cran-comments.md`.
+- **Verification & resubmission (`svod_0.3.0.tar.gz`, 245,311 bytes, SHA-256 `49fd9bf691e379320e553a6907c1578aa229ef25e4c810c8c8c47f78f4c7b34b`):**
+  - Full local `R CMD check --as-cran` (PDF + HTML manual + live remote checks, logged in `records/check030.txt`): **0 errors, 0 warnings, 1 NOTE (`New submission` only)**.
+  - Passed `qa/test_v03_live.R` and `qa/test_v03_https_live.R`.
+  - Resubmitted to CRAN via `devtools:::upload_cran()` and pushed to `msaule/svod` `main`.
