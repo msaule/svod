@@ -74,12 +74,18 @@ col_order_reg <- c(
   "life_expectancy_total", "life_expectancy_female", "life_expectancy_male",
   "avg_monthly_wage_rub", "unemployment_pct", "poverty_pct"
 )
+# Deduplicate base panel out of the box: drop combined Tyumen & Arkhangelsk
+# parent rows so sums across russia_regions_core never double-count.
+russia_regions_core <- russia_regions_core[
+  !russia_regions_core$is_nested_parent,
+  , drop = FALSE
+]
 russia_regions_core <- russia_regions_core[
   order(russia_regions_core$oktmo, russia_regions_core$territory_ru, russia_regions_core$year),
   col_order_reg, drop = FALSE
 ]
 rownames(russia_regions_core) <- NULL
-stopifnot(nrow(russia_regions_core) > 1500L, any(russia_regions_core$is_nested_parent), any(russia_regions_core$is_nested_child))
+stopifnot(nrow(russia_regions_core) > 1500L, !any(russia_regions_core$is_nested_parent), any(russia_regions_core$is_nested_child))
 save(russia_regions_core, file = file.path(data_dir, "russia_regions_core.rda"), compress = "xz", version = 3)
 
 # 2. post_soviet_transition (World Bank WDI CC BY 4.0 + Maddison 2023 CC BY 4.0)

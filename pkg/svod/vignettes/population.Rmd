@@ -50,19 +50,17 @@ sub <- subset(post_soviet_transition,
 sub[, c("iso3", "year", "life_expectancy", "gdp_per_capita_maddison")]
 ```
 
-## 4. Russian regions without double-counting nested okrugs
+## 4. Russian regions (already deduplicated) and crosswalk matching
 
-Raw Russian regional files include both combined oblasts (Tyumen with KhMAO
-and YaNAO; Arkhangelsk with Nenets AO) and their constituent parts.
-`svod_dedupe_regions()` removes double-counted parent rows in one line, and
-`svod_match_regions()` resolves English/Cyrillic/OKTMO/ISO/Soviet labels
-without silent fuzzy matching.
+`russia_regions_core` ships pre-deduplicated (combined Tyumen and Arkhangelsk
+parent totals already removed), so sums across subjects work out of the box.
+When downloading raw Rosstat tables via `svod_get("ru26_01")`, call
+`svod_dedupe_regions()` to strip those duplicate parents automatically.
 
 ```{r}
 r2023 <- subset(russia_regions_core, year == 2023)
-clean2023 <- svod_dedupe_regions(r2023, nested = "exclude_parents")
-c(raw_rows = nrow(r2023), deduped_rows = nrow(clean2023),
-  grp_trillion_rub = round(sum(clean2023$grp_million_rub, na.rm = TRUE) / 1e6, 2))
+c(subjects = nrow(r2023),
+  grp_trillion_rub = round(sum(r2023$grp_million_rub, na.rm = TRUE) / 1e6, 2))
 
 svod_match_regions(c("Moscow", "01000000", "Tatarstan", "RSFSR"), to = "name_en")
 ```

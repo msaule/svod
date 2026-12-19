@@ -41,15 +41,16 @@ svod_codebook(births)
 | `ussr_century` | 1913–1987 | 292 | 36 long-run Soviet macro indicators (*Narhoz za 70 let*), explicitly separating realized observations (`reported`) from 1987 `plan` targets |
 | `ussr_republics` | 1979–1990 | 480 | 15 Soviet union republics + union totals across censuses and economic accounts |
 | `post_soviet_transition` | 1990–2025 | 756 | 21 post-Soviet and comparator states combining World Bank WDI & Maddison Project Database 2023 |
-| `russia_regions_core` | 2001–2024 | 2,088 | 87 Russian federal subjects across 9 core indicators with explicit nested-territory flags |
+| `russia_regions_core` | 2001–2024 | 2,040 | 85 Russian federal subjects across 9 core indicators, pre-deduplicated (combined Tyumen/Arkhangelsk parents removed) |
 | `russia_elections` | 2000–2024 | 991 | All 11 national presidential and Duma elections (>1.045M precincts), strictly separating offline precincts from online remote voting |
 | `svod_regions_dict` | 1922–2025 | 109 | Cyrillic/English/OKTMO/OKATO/ISO/Soviet geography crosswalk |
 
 ## Domain helpers for Soviet & Russian quantitative research
 
 ```r
-# 1. Prevent Tyumen & Arkhangelsk nested double-counting in one line
-r2023 <- svod_dedupe_regions(subset(russia_regions_core, year == 2023))
+# 1. russia_regions_core is already deduplicated; use svod_dedupe_regions() on raw Rosstat downloads
+raw2023 <- svod_get("ru26_01", years = 2023, indicator = "Y477110005")
+r2023   <- svod_dedupe_regions(raw2023)
 
 # 2. Match English, Cyrillic, OKTMO, ISO, and Soviet names without silent guessing
 svod_match_regions(c("Moscow", "01000000", "RSFSR", "11000000"),

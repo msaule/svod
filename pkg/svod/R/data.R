@@ -1,10 +1,12 @@
 #' Russian Regional Core Panel (2001-2024)
 #'
-#' Annual panel of Russian federal subjects covering nine flagship demographic
-#' and economic measures (population, Gross Regional Product, GRP per capita,
-#' total/female/male life expectancy at birth, average monthly nominal wage,
-#' unemployment rate, and poverty rate) with explicit nested-territory flags to
-#' prevent double-counting of Tyumen and Arkhangelsk autonomous okrugs.
+#' Annual panel of 85 non-overlapping Russian federal subjects covering nine
+#' flagship demographic and economic measures (population, Gross Regional
+#' Product, GRP per capita, total/female/male life expectancy at birth, average
+#' monthly nominal wage, unemployment rate, and poverty rate). Already
+#' deduplicated out of the box (combined Tyumen and Arkhangelsk parent rows
+#' removed so national sums never double-count); use [svod_dedupe_regions()]
+#' when working with raw Rosstat tables from [svod_get()].
 #'
 #' @format A data frame with 17 columns:
 #' \describe{
@@ -30,7 +32,7 @@
 #'   core indicators, pivoted to wide format, and added nested-territory flags.
 #' @examples
 #' head(russia_regions_core)
-#' r2023 <- svod_dedupe_regions(subset(russia_regions_core, year == 2023))
+#' r2023 <- subset(russia_regions_core, year == 2023)
 #' sum(r2023$grp_million_rub, na.rm = TRUE)
 "russia_regions_core"
 

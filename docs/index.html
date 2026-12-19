@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SVOD — Soviet &amp; Russian Statistical Archive (1913–2025)</title>
-  <meta name="description" content="Bold Constructivist editorial showcase and R archive spanning 145 SHA-256 verified Soviet and Russian statistical tables (1913–2025), 3,135 regional indicators, and archival errata forensics.">
+  <title>SVOD — 112 Years of Soviet &amp; Russian Data in One Line of R</title>
+  <meta name="description" content="145 SHA-256 verified Soviet and Russian statistical tables (1913–2025), 3,135 Rosstat regional indicators, archival print-misprint receipts, and a clean R package.">
   <link rel="stylesheet" href="explorer.css">
 </head>
 <body>
@@ -15,14 +15,14 @@
         <strong>SVOD</strong>
       </a>
       <nav class="rail-links" aria-label="Archive chapters">
-        <a href="#plate-1" data-i18n="nav_century">I. 1913–1987</a>
-        <a href="#plate-2" data-i18n="nav_republics">II. Republics</a>
-        <a href="#plate-3" data-i18n="nav_transition">III. 1990–2025</a>
-        <a href="#plate-4" data-i18n="nav_regions">IV. Regions</a>
+        <a href="#plate-1" data-i18n="nav_century">I. Plans vs Reality</a>
+        <a href="#plate-2" data-i18n="nav_republics">II. 15 Republics</a>
+        <a href="#plate-3" data-i18n="nav_transition">III. After 1991</a>
+        <a href="#plate-4" data-i18n="nav_regions">IV. 85 Regions</a>
         <a href="#plate-5" data-i18n="nav_elections">V. Elections</a>
-        <a href="#errata" data-i18n="nav_errata">Errata</a>
-        <a href="#catalog" data-i18n="nav_catalog">Index (145)</a>
-        <a href="#rpkg" data-i18n="nav_r">R Package</a>
+        <a href="#errata" data-i18n="nav_errata">Receipts</a>
+        <a href="#catalog" data-i18n="nav_catalog">All 145 Tables</a>
+        <a href="#rpkg" data-i18n="nav_r">Use in R</a>
       </nav>
       <div class="rail-actions">
         <button type="button" class="btn-flat" id="lang-toggle" aria-label="Switch language">RU</button>
@@ -32,17 +32,17 @@
   </header>
 
   <main id="top">
-    <!-- ACT I: CONSTRUCTIVIST POSTER COVER -->
+    <!-- ACT I: POSTER COVER -->
     <section class="poster">
       <div class="poster-grid">
         <div class="poster-left">
           <div>
             <h1 class="poster-title" id="hero-h1">
               <span data-i18n="hero_line1">SVOD</span>
-              <span class="accent-red">1913—2025</span>
+              <span class="accent-red">1913–2025</span>
             </h1>
             <p class="poster-manifesto" data-i18n="hero_lede">
-              One hundred twelve years of Soviet and Russian quantitative history — <strong>145 SHA-256 verified tables</strong>, <strong>3,591,949 observations</strong>, and every original print misprint left intact.
+              Soviet and Russian stats are a mess. Yearbooks mixed real output with 5-year wishful thinking, Rosstat double-counts Siberia twice, and someone in Moscow literally printed 96 million instead of 98 million in 1991. Svod fixes the plumbing, keeps the receipts, and loads 145 tables in one line of R.
             </p>
           </div>
 
@@ -57,8 +57,8 @@
         <div class="poster-right">
           <div>
             <div class="poster-graphic-head">
-              <div class="graphic-label" data-i18n="cover_plate_h">Archive Span · Six Bundled Panels</div>
-              <span>v0.3.0 · data-v0.3.0</span>
+              <div class="graphic-label" data-i18n="cover_plate_h">What Ships Inside the Package</div>
+              <span>svod 0.3.0 · data-v0.3.0</span>
             </div>
             <div class="svg-stage" id="cover-svg-stage" style="margin-top:16px"></div>
           </div>
@@ -74,19 +74,20 @@
         <div class="plate-grid">
           <div class="plate-aside">
             <div class="plate-num">
-              <span data-i18n="p1_num">Plate I · Goskomstat 1987</span>
+              <span data-i18n="p1_num">Plate I · Narhoz za 70 let</span>
               <span>1913–1987</span>
             </div>
-            <h2 class="plate-title" data-i18n="p1_title">Plan Versus Reality</h2>
+            <h2 class="plate-title" data-i18n="p1_title">Real Numbers vs. 5-Year Wishes</h2>
             <p class="plate-copy" data-i18n="p1_copy">
-              Soviet anniversary yearbooks routinely printed 1987 plan targets in the same table as realized output. Svod splits every series strictly into realized observations and plan figures, preserving pre-1940 and post-1940 territorial border notes.
+              Goskomstat loved dropping 1987 plan targets right next to actual historical output in the exact same column. Here the solid black line is what actually happened and the red diamond is what Moscow hoped for. We split them cleanly so you never accidentally plot propaganda as GDP.
             </p>
             <div class="plate-controls">
               <div class="ctrl-field">
-                <label for="sel-century" data-i18n="lbl_measure_36">Measure (36 series)</label>
+                <label for="sel-century" data-i18n="lbl_measure_36">Pick any of 36 Soviet series</label>
                 <select id="sel-century"></select>
               </div>
             </div>
+            <div class="plate-callout-stat" id="p1-stat"></div>
             <div class="plate-actions">
               <button type="button" class="btn-flat" id="p1-copy-r" data-i18n="copy_r">Copy R Code</button>
               <button type="button" class="btn-flat" id="p1-copy-cite" data-i18n="copy_cite">Copy Citation</button>
@@ -102,7 +103,7 @@
             <div class="svg-stage" id="p1-stage"></div>
             <p class="plate-footnote" id="p1-note"></p>
             <details class="r-fold">
-              <summary data-i18n="show_r">Reproducible R snippet</summary>
+              <summary data-i18n="show_r">See the R code</summary>
               <pre class="code-block"><code id="p1-code"></code></pre>
             </details>
           </div>
@@ -116,16 +117,16 @@
         <div class="plate-grid">
           <div class="plate-aside">
             <div class="plate-num">
-              <span data-i18n="p2_num">Plate II · Union Republics</span>
-              <span>1979–1990</span>
+              <span data-i18n="p2_num">Plate II · 1979 vs 1989 Census</span>
+              <span>15 Republics</span>
             </div>
-            <h2 class="plate-title" data-i18n="p2_title">Fifteen Republics, Never Double-Counted</h2>
+            <h2 class="plate-title" data-i18n="p2_title">Who Was Actually Growing</h2>
             <p class="plate-copy" data-i18n="p2_copy">
-              Before dissolution, the USSR spanned fifteen union republics from the RSFSR to Estonia. Svod isolates union totals from constituent republics so cross-republic sums reconcile against printed census totals.
+              People talk about the late USSR like it was one stagnant block. Look at the last two Soviet censuses instead: Tajikistan grew 34% in a single decade and Uzbekistan jumped 29%, while Ukraine and Russia were already stalling out. Switch series to compare population, output, or trade.
             </p>
             <div class="plate-controls">
               <div class="ctrl-field">
-                <label for="sel-rep-ds" data-i18n="lbl_series">Republic Series</label>
+                <label for="sel-rep-ds" data-i18n="lbl_series">Pick a republic dataset</label>
                 <select id="sel-rep-ds"></select>
               </div>
             </div>
@@ -143,7 +144,7 @@
             <div class="svg-stage" id="p2-stage"></div>
             <p class="plate-footnote" id="p2-note"></p>
             <details class="r-fold">
-              <summary data-i18n="show_r">Reproducible R snippet</summary>
+              <summary data-i18n="show_r">See the R code</summary>
               <pre class="code-block"><code id="p2-code"></code></pre>
             </details>
           </div>
@@ -157,24 +158,24 @@
         <div class="plate-grid">
           <div class="plate-aside">
             <div class="plate-num">
-              <span data-i18n="p3_num">Plate III · Transition Panel</span>
+              <span data-i18n="p3_num">Plate III · WDI + Maddison</span>
               <span>1990–2025</span>
             </div>
-            <h2 class="plate-title" data-i18n="p3_title">Shock &amp; Divergence</h2>
+            <h2 class="plate-title" data-i18n="p3_title">After 1991, Paths Split Fast</h2>
             <p class="plate-copy" data-i18n="p3_copy">
-              Twenty-one post-Soviet and Central European comparators from World Bank WDI and Maddison Project Database 2023. Toggle the 1990 baseline index to trace mortality shocks and GDP recovery side by side.
+              The collapse didn't hit everyone the same way. Move your mouse across the chart to compare every country year by year, or flip on 1990 = 100 to watch Estonia and Poland take off while Russian life expectancy plunges through 1994.
             </p>
             <div class="plate-controls">
               <div class="ctrl-field">
-                <label for="sel-trans-ind" data-i18n="lbl_indicator">Indicator</label>
+                <label for="sel-trans-ind" data-i18n="lbl_indicator">Metric</label>
                 <select id="sel-trans-ind"></select>
               </div>
               <label class="toggle-switch">
                 <input type="checkbox" id="chk-trans-idx">
-                <span data-i18n="index_1990">Index all series to 1990 = 100</span>
+                <span data-i18n="index_1990">Rebase every country to 1990 = 100</span>
               </label>
               <div class="ctrl-field">
-                <label data-i18n="lbl_countries">Countries (21 available)</label>
+                <label data-i18n="lbl_countries">Throw countries onto the chart (21 total)</label>
                 <div class="country-chips" id="trans-countries"></div>
               </div>
             </div>
@@ -192,7 +193,7 @@
             <div class="svg-stage" id="p3-stage"></div>
             <p class="plate-footnote" id="p3-note"></p>
             <details class="r-fold">
-              <summary data-i18n="show_r">Reproducible R snippet</summary>
+              <summary data-i18n="show_r">See the R code</summary>
               <pre class="code-block"><code id="p3-code"></code></pre>
             </details>
           </div>
@@ -200,32 +201,33 @@
       </div>
     </section>
 
-    <!-- PLATE IV: RUSSIAN REGIONS & THE MATRYOSHKA TRAP (2001-2024) -->
+    <!-- PLATE IV: 85 DEDUPLICATED RUSSIAN REGIONS (2001-2024) -->
     <section class="band band-paper" id="plate-4" style="background: var(--paper-deep)">
       <div class="spread">
         <div class="plate-grid">
           <div class="plate-aside">
             <div class="plate-num">
-              <span data-i18n="p4_num">Plate IV · Rosstat Subjects</span>
+              <span data-i18n="p4_num">Plate IV · Clean 85-Region Panel</span>
               <span>2001–2024</span>
             </div>
-            <h2 class="plate-title" data-i18n="p4_title">The Matryoshka Trap</h2>
+            <h2 class="plate-title" data-i18n="p4_title">One Country, Three Economies</h2>
             <p class="plate-copy" data-i18n="p4_copy">
-              Raw Russian regional tables include Tyumen and Arkhangelsk twice: once combined with their autonomous okrugs (KhMAO, YaNAO, Nenets) and once separately. Uncheck deduplication to watch the exact double-counted inflation appear in vermilion.
+              Russia isn't one economy. It's Moscow, a handful of Arctic oil and gas okrugs with sky-high GRP per capita, and 80 other regions living in a different decade. And yes: we already stripped Rosstat's duplicate Tyumen and Arkhangelsk parent rows out of the base dataset so your totals won't be off by 17 trillion rubles.
             </p>
             <div class="plate-controls">
               <div class="ctrl-field">
-                <label for="sel-reg-ind" data-i18n="lbl_indicator">Indicator</label>
-                <select id="sel-reg-ind"></select>
+                <label for="sel-reg-view" data-i18n="lbl_reg_view">Chart view</label>
+                <select id="sel-reg-view">
+                  <option value="scatter_grp_le">Wealth vs. Life Expectancy (log GRP/cap × years)</option>
+                  <option value="scatter_wage_pov">Wages vs. Poverty (monthly RUB × poverty %)</option>
+                  <option value="rank_grp">Top &amp; Bottom 8 by GRP per Capita</option>
+                  <option value="rank_wage">Top &amp; Bottom 8 by Monthly Wage</option>
+                </select>
               </div>
               <div class="ctrl-field">
                 <label for="sel-reg-yr" data-i18n="lbl_year">Year</label>
                 <select id="sel-reg-yr"></select>
               </div>
-              <label class="toggle-switch">
-                <input type="checkbox" id="chk-reg-dedupe" checked>
-                <span data-i18n="dedupe_on">Apply svod_dedupe_regions() — exclude nested parent oblasts</span>
-              </label>
             </div>
             <div class="plate-callout-stat" id="p4-stat"></div>
             <div class="plate-actions">
@@ -238,10 +240,11 @@
               <h3 id="p4-chart-title"></h3>
               <span class="unit-tag" id="p4-unit"></span>
             </div>
+            <div class="legend-inline" id="p4-legend"></div>
             <div class="svg-stage" id="p4-stage"></div>
             <p class="plate-footnote" id="p4-note"></p>
             <details class="r-fold">
-              <summary data-i18n="show_r">Reproducible R snippet</summary>
+              <summary data-i18n="show_r">See the R code</summary>
               <pre class="code-block"><code id="p4-code"></code></pre>
             </details>
           </div>
@@ -255,25 +258,25 @@
         <div class="plate-grid">
           <div class="plate-aside">
             <div class="plate-num">
-              <span data-i18n="p5_num">Plate V · Precinct Returns</span>
+              <span data-i18n="p5_num">Plate V · 1.045M Precinct Sheets</span>
               <span>2000–2024</span>
             </div>
-            <h2 class="plate-title" data-i18n="p5_title">One Million Precincts</h2>
+            <h2 class="plate-title" data-i18n="p5_title">Eleven National Elections</h2>
             <p class="plate-copy" data-i18n="p5_copy">
-              All eleven Russian national contests aggregated from over 1.045 million raw precinct protocols. Remote electronic voting (DEG) stays quarantined from paper precincts, and truncated 2004/2021 RED files are replaced by complete S19 records.
+              Every Russian presidential and Duma race since 2000, rolled up straight from over a million precinct protocols. Online voting (DEG) stays in its own bucket instead of muddying paper turnout. Bonus catch: the popular RED repo on GitHub silently cut off 2004 and 2021 mid-file, so we patched both from Kobak's complete files.
             </p>
             <div class="plate-controls">
               <div class="ctrl-field">
-                <label for="sel-elec-type" data-i18n="lbl_contest">Contest Type</label>
+                <label for="sel-elec-type" data-i18n="lbl_contest">Filter races</label>
                 <select id="sel-elec-type">
-                  <option value="all">All 11 contests</option>
-                  <option value="presidential">Presidential (6)</option>
-                  <option value="parliamentary">Parliamentary (5)</option>
+                  <option value="all">All 11 national contests</option>
+                  <option value="presidential">Presidential only (6)</option>
+                  <option value="parliamentary">Duma only (5)</option>
                 </select>
               </div>
               <label class="toggle-switch">
                 <input type="checkbox" id="chk-elec-on" checked>
-                <span data-i18n="show_online">Show online remote voting rows (2021 / 2024) separately</span>
+                <span data-i18n="show_online">Show online remote voting (DEG) rows separately</span>
               </label>
             </div>
             <div class="plate-actions">
@@ -291,7 +294,7 @@
             <div class="table-scroll" id="p5-table" style="margin-top:18px"></div>
             <p class="plate-footnote" id="p5-note"></p>
             <details class="r-fold">
-              <summary data-i18n="show_r">Reproducible R snippet</summary>
+              <summary data-i18n="show_r">See the R code</summary>
               <pre class="code-block"><code id="p5-code"></code></pre>
             </details>
           </div>
@@ -299,34 +302,34 @@
       </div>
     </section>
 
-    <!-- ACT III: ARCHIVAL FORENSICS & ERRATA -->
+    <!-- ACT III: ARCHIVAL RECEIPTS & ERRATA -->
     <section class="band band-paper" id="errata">
       <div class="spread">
         <div class="section-head">
-          <h2 data-i18n="err_title">Archival Forensics &amp; Errata</h2>
+          <h2 data-i18n="err_title">Receipts: Weird Stuff in the Sources</h2>
           <p data-i18n="err_sub">
-            Svod never silently alters primary records. Original 1991 Moscow print misprints, HTML OCR corruptions, OKTMO collisions, and upstream GitHub file truncations are preserved verbatim and documented with evidence.
+            Most datasets quietly "fix" broken numbers behind your back. We don't. Every print typo, OCR glitch, OKTMO collision, and truncated upstream CSV we caught is logged here with the exact page or file proof.
           </p>
         </div>
 
         <div class="forensic-cases">
           <div class="forensic-case">
-            <h3 data-i18n="case1_h">The Two-Million Soviet Misprint (1991)</h3>
+            <h3 data-i18n="case1_h">The 1991 Typesetter Who Erased Two Million People</h3>
             <p data-i18n="case1_p">
-              On page 68 of Goskomstat's 1990 yearbook, USSR rural population on 1 Jan 1991 prints as 96,381 thousand instead of 98,381 thousand — a boldface 8 → 6 typesetting failure repeated across RSFSR (146,543 vs 148,543) and six other cells, verified directly against printed page scans pp. 67–73.
+              Open Goskomstat's 1990 yearbook to page 68: USSR rural population on Jan 1, 1991 reads 96,381 thousand instead of 98,381 thousand. A boldface "8" broke into a "6" across RSFSR (146,543 vs 148,543) and six other cells. We pulled the actual PDF scans of pages 67–73 to prove it wasn't OCR—it's in the 1991 Moscow ink.
             </p>
           </div>
           <div class="forensic-case">
-            <h3 data-i18n="case2_h">ERR-ELEC-03: Truncated Election CSVs</h3>
+            <h3 data-i18n="case2_h">ERR-ELEC-03: Two Election CSVs Cut Off Mid-Sentence</h3>
             <p data-i18n="case2_p">
-              In the upstream RED repository (commit ee9ead07), 2004.csv and 2021.csv truncate mid-line at 4.4 MiB and exactly 12.0 MiB. Svod caught both truncations during precinct reconciliation and substituted complete untruncated S19 files (95,426 and 94,952 UIKs) tagged explicitly by source_id.
+              In the RED replication package on GitHub (commit ee9ead07), 2004.csv stops dead at 4.4 MiB and 2021.csv cuts off at literally 12.00 MiB mid-line. Instead of shipping half an election, we verified and swapped in the full untruncated S19 files (95,426 and 94,952 precincts) and tagged every row with its source.
             </p>
           </div>
         </div>
 
         <div class="filter-bar">
           <div class="ctrl-field">
-            <label for="err-kind" data-i18n="lbl_err_kind">Defect Kind</label>
+            <label for="err-kind" data-i18n="lbl_err_kind">What went wrong</label>
             <select id="err-kind"></select>
           </div>
           <div class="ctrl-field">
@@ -344,19 +347,19 @@
     <section class="band band-paper" id="catalog" style="background: var(--paper-deep)">
       <div class="spread">
         <div class="section-head">
-          <h2 data-i18n="cat_title">Complete Archive Index</h2>
+          <h2 data-i18n="cat_title">All 145 Tables &amp; 3,135 Codes</h2>
           <p data-i18n="cat_sub">
-            Instant offline search across all 145 SHA-256 verified tables and 3,135 Rosstat regional indicator codes (try Y477110005, pensions, elections, or mun_births).
+            Looking for Russian municipal births, 1991 Soviet pensions, BIS policy rates, or some obscure Rosstat code like Y477110005? Type it here, hit copy, paste it into R.
           </p>
         </div>
 
         <div class="filter-bar">
           <div class="mode-switch" role="group" aria-label="Index view">
-            <button type="button" id="mode-datasets" aria-pressed="true" data-i18n="mode_datasets">Datasets (145)</button>
-            <button type="button" id="mode-indicators" aria-pressed="false" data-i18n="mode_indicators">Indicators (3,135)</button>
+            <button type="button" id="mode-datasets" aria-pressed="true" data-i18n="mode_datasets">Tables (145)</button>
+            <button type="button" id="mode-indicators" aria-pressed="false" data-i18n="mode_indicators">Rosstat Codes (3,135)</button>
           </div>
           <div class="ctrl-field" style="flex:1 1 280px">
-            <label for="cat-query" data-i18n="lbl_search">Filter (EN / RU / indicator code)</label>
+            <label for="cat-query" data-i18n="lbl_search">Search anything (EN / RU / code)</label>
             <input id="cat-query" type="search" placeholder="Y477110005, pensions, mun_births, elections...">
           </div>
           <div class="ctrl-field" id="cat-lib-wrap">
@@ -364,7 +367,7 @@
             <select id="cat-lib"></select>
           </div>
           <div class="ctrl-field" id="cat-lic-wrap">
-            <label for="cat-lic" data-i18n="lbl_license">License Bucket</label>
+            <label for="cat-lic" data-i18n="lbl_license">License</label>
             <select id="cat-lic"></select>
           </div>
         </div>
@@ -374,20 +377,20 @@
       </div>
     </section>
 
-    <!-- ACT V: R PACKAGE WORKBENCH & COLOPHON -->
+    <!-- ACT V: R PACKAGE -->
     <section class="band band-dark" id="rpkg">
       <div class="spread">
         <div class="section-head">
-          <h2 data-i18n="rpkg_title">One-Line R Workbench</h2>
+          <h2 data-i18n="rpkg_title">Grab It in R</h2>
           <p data-i18n="rpkg_sub">
-            Six curated panels ship offline inside the svod package; all 145 extended tables download on demand from GitHub Releases data-v0.3.0 with automatic SHA-256 verification and local caching.
+            Six clean datasets come baked straight into the package—no internet needed. Anything bigger pulls from GitHub Releases data-v0.3.0, checks its SHA-256 hash automatically, and caches locally so you only download it once.
           </p>
         </div>
 
         <div class="r-grid">
           <div class="r-recipe">
             <div class="r-recipe-head">
-              <h3 data-i18n="r_install_h">Install &amp; Offline Search</h3>
+              <h3 data-i18n="r_install_h">Install &amp; Search Offline</h3>
               <button type="button" class="btn-flat" data-copy-target="code-install" data-i18n="copy">Copy</button>
             </div>
             <pre class="code-block"><code id="code-install">remotes::install_github("msaule/svod", subdir = "pkg/svod")
@@ -399,7 +402,7 @@ svod_search("pensions")</code></pre>
 
           <div class="r-recipe">
             <div class="r-recipe-head">
-              <h3 data-i18n="r_fetch_h">Verified One-Line Fetch</h3>
+              <h3 data-i18n="r_fetch_h">Pull Any of 145 Tables</h3>
               <button type="button" class="btn-flat" data-copy-target="code-fetch" data-i18n="copy">Copy</button>
             </div>
             <pre class="code-block"><code id="code-fetch">births   <- svod_get("mun_births", years = 2018:2023)
@@ -410,10 +413,13 @@ svod_cite(births)</code></pre>
 
           <div class="r-recipe">
             <div class="r-recipe-head">
-              <h3 data-i18n="r_geo_h">Crosswalk &amp; Deduplication</h3>
+              <h3 data-i18n="r_geo_h">Match Messy Region Names</h3>
               <button type="button" class="btn-flat" data-copy-target="code-geo" data-i18n="copy">Copy</button>
             </div>
-            <pre class="code-block"><code id="code-geo">r2023 <- svod_dedupe_regions(subset(russia_regions_core, year == 2023))
+            <pre class="code-block"><code id="code-geo"># Base russia_regions_core is already deduplicated (85 subjects/yr).
+# Use svod_dedupe_regions() on raw Rosstat downloads:
+raw <- svod_get("ru26_01", years = 2023, indicator = "Y477110005")
+clean <- svod_dedupe_regions(raw)
 
 svod_match_regions(c("Moscow", "01000000", "RSFSR", "11000000"),
                    to = "name_en", report = TRUE)</code></pre>
@@ -421,7 +427,7 @@ svod_match_regions(c("Moscow", "01000000", "RSFSR", "11000000"),
 
           <div class="r-recipe">
             <div class="r-recipe-head">
-              <h3 data-i18n="r_panel_h">Municipal Balance &amp; Errata</h3>
+              <h3 data-i18n="r_panel_h">8-Table Municipal Panel &amp; Receipts</h3>
               <button type="button" class="btn-flat" data-copy-target="code-panel" data-i18n="copy">Copy</button>
             </div>
             <pre class="code-block"><code id="code-panel">mp <- svod_municipal_panel(years = 2020:2024)
@@ -430,7 +436,7 @@ svod_errata("rus_elections_regional")</code></pre>
           </div>
         </div>
 
-        <h3 style="font:700 20px/1.2 var(--display);text-transform:uppercase;letter-spacing:0.06em;margin:0 0 12px" data-i18n="bundled_h">Bundled Offline Datasets in svod 0.3.0</h3>
+        <h3 style="font:700 22px/1.2 var(--display);text-transform:uppercase;letter-spacing:0.06em;margin:0 0 12px" data-i18n="bundled_h">Six Datasets Baked Into svod 0.3.0</h3>
         <div class="table-scroll" id="bundled-table-wrap"></div>
       </div>
     </section>
@@ -438,7 +444,7 @@ svod_errata("rus_elections_regional")</code></pre>
 
   <footer class="colophon">
     <div class="colophon-inner">
-      <span data-i18n="footer_left">SVOD v0.3.0 · MIT Software · Upstream Licenses Preserved Per Dataset</span>
+      <span data-i18n="footer_left">SVOD v0.3.0 · MIT code · Original data licenses kept on every table</span>
       <span>
         <a href="https://github.com/msaule/svod" target="_blank" rel="noopener">github.com/msaule/svod</a> ·
         <a href="https://github.com/msaule/svod/releases/tag/data-v0.3.0" target="_blank" rel="noopener">Releases: data-v0.3.0</a>

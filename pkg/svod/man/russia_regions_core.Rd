@@ -34,15 +34,17 @@ Rosstat, processed by To Be Precise (`v20260313`, CC BY 4.0,
 russia_regions_core
 }
 \description{
-Annual panel of Russian federal subjects covering nine flagship demographic
-and economic measures (population, Gross Regional Product, GRP per capita,
-total/female/male life expectancy at birth, average monthly nominal wage,
-unemployment rate, and poverty rate) with explicit nested-territory flags to
-prevent double-counting of Tyumen and Arkhangelsk autonomous okrugs.
+Annual panel of 85 non-overlapping Russian federal subjects covering nine
+flagship demographic and economic measures (population, Gross Regional
+Product, GRP per capita, total/female/male life expectancy at birth, average
+monthly nominal wage, unemployment rate, and poverty rate). Already
+deduplicated out of the box (combined Tyumen and Arkhangelsk parent rows
+removed so national sums never double-count); use [svod_dedupe_regions()]
+when working with raw Rosstat tables from [svod_get()].
 }
 \examples{
 head(russia_regions_core)
-r2023 <- svod_dedupe_regions(subset(russia_regions_core, year == 2023))
+r2023 <- subset(russia_regions_core, year == 2023)
 sum(r2023$grp_million_rub, na.rm = TRUE)
 }
 \keyword{datasets}

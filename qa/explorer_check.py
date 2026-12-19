@@ -1,4 +1,4 @@
-"""Playwright offline functional, responsive, and visual QA for the Constructivist Svod Folio."""
+"""Playwright offline functional, responsive, and visual QA for the upgraded Svod Folio."""
 from pathlib import Path
 import tempfile
 from playwright.sync_api import sync_playwright
@@ -24,43 +24,39 @@ with sync_playwright() as p:
     page.wait_for_load_state("networkidle")
     assert page.locator("h1").count() == 1
 
-    # 1. Verify Cover + all 5 interactive plates render crisp SVGs simultaneously
+    # 1. Verify Cover + all 5 upgraded plates render crisp SVGs simultaneously
     for stage in ["cover-svg-stage", "p1-stage", "p2-stage", "p3-stage", "p4-stage", "p5-stage"]:
         assert page.locator(f"#{stage} svg").count() == 1, f"Missing SVG in {stage}"
 
-    # Capture Cover above the fold
-    shot_cover = tmp / "svod-v2-cover.png"
-    page.screenshot(path=str(shot_cover), full_page=False)
+    # Capture Cover + all 5 plates for visual audit
+    shots = {}
+    shots["cover"] = tmp / "svod-v3-cover.png"
+    page.screenshot(path=str(shots["cover"]), full_page=False)
 
-    # Capture Plate I
-    page.locator("#plate-1").scroll_into_view_if_needed()
-    shot_p1 = tmp / "svod-v2-plate1.png"
-    page.screenshot(path=str(shot_p1), full_page=False)
+    for pid in ["plate-1", "plate-2", "plate-3", "plate-4", "plate-5"]:
+        page.locator(f"#{pid}").scroll_into_view_if_needed()
+        shots[pid] = tmp / f"svod-v3-{pid}.png"
+        page.screenshot(path=str(shots[pid]), full_page=False)
 
-    # Verify Copy R Code action on Plate I
+    # 2. Verify Plate I Copy R Code
     page.click("#p1-copy-r")
     page.wait_for_selector("#p1-copy-r.copied", timeout=1500)
 
-    # 2. Verify Plate IV Matryoshka Trap live deduplication toggle + capture
-    page.locator("#plate-4").scroll_into_view_if_needed()
-    before = page.locator("#p4-stat").inner_text()
-    assert "DEDUPED" in before
-    page.click("#chk-reg-dedupe")
-    after = page.locator("#p4-stat").inner_text()
-    assert "PHANTOM" in after and after != before
-    shot_p4 = tmp / "svod-v2-plate4-phantom.png"
-    page.screenshot(path=str(shot_p4), full_page=False)
-    page.click("#chk-reg-dedupe")  # restore
+    # 3. Verify Plate IV scatter view has 85 deduplicated region circles & switches to ranked view cleanly
+    assert page.locator("#p4-stage svg circle").count() >= 80
+    page.select_option("#sel-reg-view", "rank_grp")
+    assert page.locator("#p4-stage svg rect").count() == 16
+    page.select_option("#sel-reg-view", "scatter_grp_le")
 
-    # 3. Verify Plate V Elections table
+    # 4. Verify Plate V Elections table
     assert page.locator("#p5-table tbody tr").count() >= 11
 
-    # 4. Verify Errata Forensics (13 items incl. ERR-ELEC-03 & su_territories_1991)
+    # 5. Verify Errata Forensics (13 items incl. ERR-ELEC-03 & su_territories_1991)
     assert page.locator("#err-table-wrap tbody tr").count() == 13
     err_txt = page.locator("#err-table-wrap tbody").inner_text()
     assert "ERR-ELEC-03" in err_txt and "su_territories_1991" in err_txt
 
-    # 5. Verify Catalog & 3,135 regional indicator search
+    # 6. Verify Catalog & 3,135 regional indicator search
     assert page.locator("#cat-table-wrap tbody tr").count() == 145
     page.fill("#cat-query", "Y477110005")
     assert "ru26_01" in page.locator("#cat-table-wrap tbody").inner_text()
@@ -69,20 +65,18 @@ with sync_playwright() as p:
     page.fill("#cat-query", "")
     page.click("#mode-datasets")
 
-    # 6. Verify Bundled R datasets table
+    # 7. Verify Bundled R datasets table
     assert page.locator("#bundled-table-wrap tbody tr").count() == 6
 
-    # 7. Verify EN <-> RU bilingual toggle + capture Russian cover
+    # 8. Verify EN <-> RU bilingual toggle
     page.evaluate("window.scrollTo(0, 0)")
     page.click("#lang-toggle")
     assert page.locator("html").get_attribute("lang") == "ru"
     assert "СВОД" in page.locator("h1").inner_text()
-    shot_ru = tmp / "svod-v2-cover-ru.png"
-    page.screenshot(path=str(shot_ru), full_page=False)
     page.click("#lang-toggle")
     assert page.locator("html").get_attribute("lang") == "en"
 
-    # 8. Verify responsive layout at 320, 640, 1366 with zero horizontal overflow
+    # 9. Verify responsive layout at 320, 640, 1366 with zero horizontal overflow
     for width in [320, 640, 1366]:
         page.set_viewport_size({"width": width, "height": 840})
         overflow = page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
@@ -93,5 +87,5 @@ with sync_playwright() as p:
     ctx.close()
     browser.close()
 
-print(f"PASS Constructivist Web Explorer QA (0 errors, 0 external requests, 6 SVGs, 145 datasets + 3,135 indicators, 13 errata, EN/RU, 320/640/1366 responsive).")
-print("Screenshots:", shot_cover, shot_p1, shot_p4, shot_ru)
+print("PASS Upgraded Svod Web Explorer QA (0 errors, 0 external requests, 6 SVGs, 85-region scatter, 145 datasets + 3,135 indicators, 13 errata, EN/RU, 320/640/1366 responsive).")
+print("Screenshots:", ", ".join(str(v) for v in shots.values()))

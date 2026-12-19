@@ -24,18 +24,30 @@ test_that("offline catalog searches 145 real datasets plus 3,135 regional indica
   expect_error(svod_cite("does_not_exist"), class = "svod_argument_error")
 })
 
-test_that("svod_dedupe_regions prevents Tyumen and Arkhangelsk double-counting", {
+test_that("russia_regions_core ships pre-deduplicated and svod_dedupe_regions cleans raw Rosstat rows", {
   r2020 <- subset(russia_regions_core, year == 2020)
-  ex_par <- svod_dedupe_regions(r2020, nested = "exclude_parents")
-  ex_chi <- svod_dedupe_regions(r2020, nested = "exclude_children")
-  expect_equal(nrow(r2020) - nrow(ex_par), 2L)
-  expect_equal(nrow(r2020) - nrow(ex_chi), 5L)
+  expect_false(any(r2020$is_nested_parent))
+  expect_equal(nrow(r2020), 85L)
+
+  # Simulate raw Rosstat table containing nested Tyumen & Arkhangelsk parent rows
+  tyu_kids <- subset(r2020, nested_group == "tyumen")
+  ark_kids <- subset(r2020, nested_group == "arkhangelsk")
+  par_tyu <- tyu_kids[1L, ]
+  par_tyu$territory_ru <- "\u0422\u044e\u043c\u0435\u043d\u0441\u043a\u0430\u044f \u043e\u0431\u043b\u0430\u0441\u0442\u044c (\u0441 \u0430\u0432\u0442\u043e\u043d\u043e\u043c\u043d\u044b\u043c\u0438 \u043e\u043a\u0440\u0443\u0433\u0430\u043c\u0438)"
+  par_tyu$oktmo <- "71000000"
+  par_tyu$grp_million_rub <- sum(tyu_kids$grp_million_rub, na.rm = TRUE)
+  par_ark <- ark_kids[1L, ]
+  par_ark$territory_ru <- "\u0410\u0440\u0445\u0430\u043d\u0433\u0435\u043b\u044c\u0441\u043a\u0430\u044f \u043e\u0431\u043b\u0430\u0441\u0442\u044c (\u0441 \u0430\u0432\u0442\u043e\u043d\u043e\u043c\u043d\u044b\u043c \u043e\u043a\u0440\u0443\u0433\u043e\u043c)"
+  par_ark$oktmo <- "11000000"
+  par_ark$grp_million_rub <- sum(ark_kids$grp_million_rub, na.rm = TRUE)
+  raw_2020 <- rbind(r2020, par_tyu, par_ark)
+
+  ex_par <- svod_dedupe_regions(raw_2020, nested = "exclude_parents")
+  ex_chi <- svod_dedupe_regions(raw_2020, nested = "exclude_children")
+  expect_equal(nrow(raw_2020) - nrow(ex_par), 2L)
+  expect_equal(nrow(raw_2020) - nrow(ex_chi), 5L)
   expect_false(any(ex_par$is_nested_parent))
   expect_false(any(ex_chi$is_nested_child))
-  # Sum of Tyumen children equals Tyumen combined total within 0.2M rounding
-  tyu_p <- r2020$grp_million_rub[r2020$nested_group == "tyumen" & r2020$is_nested_parent & !is.na(r2020$nested_group)]
-  tyu_c <- sum(ex_par$grp_million_rub[ex_par$nested_group == "tyumen" & !is.na(ex_par$nested_group)])
-  expect_lt(abs(tyu_p - tyu_c), 0.2)
 })
 
 test_that("svod_errata surfaces documented archival forensics", {

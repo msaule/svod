@@ -15,7 +15,8 @@ library(svod, lib.loc = lib)
 # 1. Verify all 6 bundled offline flagship datasets & offline catalog
 stopifnot(
   identical(as.character(packageVersion("svod")), "0.3.0"),
-  nrow(russia_regions_core) == 2088L,
+  nrow(russia_regions_core) == 2040L,
+  !any(russia_regions_core$is_nested_parent),
   nrow(post_soviet_transition) == 756L,
   nrow(ussr_republics) == 480L,
   nrow(ussr_century) == 292L,
