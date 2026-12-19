@@ -35,8 +35,8 @@ and year, and optionally computes the demographic accounting identity
 `Pop(t+1) - (Pop(t) + Births - Deaths + Migration)`.
 }
 \examples{
-\dontrun{
-mp <- svod_municipal_panel(years = 2020:2024)
-head(mp)
+if (interactive()) {
+  mp <- svod_municipal_panel(years = 2020:2024)
+  head(mp)
 }
 }

@@ -235,9 +235,9 @@ svod_compare_vintages <- function(v1, v2, by = c("oktmo", "year"), value_col = "
 #' @param quiet Logical; suppress download messages.
 #' @return A tidy municipal-year data frame with all eight measures.
 #' @examples
-#' \dontrun{
-#' mp <- svod_municipal_panel(years = 2020:2024)
-#' head(mp)
+#' if (interactive()) {
+#'   mp <- svod_municipal_panel(years = 2020:2024)
+#'   head(mp)
 #' }
 #' @export
 svod_municipal_panel <- function(years = NULL, check_balance = TRUE,

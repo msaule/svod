@@ -1,0 +1,58 @@
+Copyright and Data Provenance Notice for svod
+=============================================
+
+Software (R/, tests/, vignettes/, man/, inst/CITATION):
+  Copyright (c) 2026 Markuss Saule.
+  Licensed under the MIT License (see LICENSE).
+
+Synthetic Example Fixture (inst/extdata/example/):
+  Invented six-row training fixture by Markuss Saule (MIT / CC0).
+
+Bundled Curated Datasets (data/*.rda):
+
+1. russia_regions_core.rda
+   Primary source: Federal State Statistics Service of Russia (Rosstat),
+   processed and harmonized by To Be Precise ("Esli byt' tochnym",
+   https://tochno.st/, snapshot v20260313).
+   Upstream license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+   Svod selected nine core indicators, pivoted to wide format, and removed
+   duplicate nested parent rows (Tyumen and Arkhangelsk combined totals).
+
+2. post_soviet_transition.rda
+   Sources:
+   - World Bank World Development Indicators (WDI), CC BY 4.0
+     (https://datacatalog.worldbank.org/public-licenses#cc-by).
+   - Bolt, J. & van Zanden, J. L. (2024), Maddison Project Database 2023,
+     University of Groningen, CC BY 4.0.
+
+3. ussr_republics.rda
+   Primary source: Goskomstat USSR, "Narodnoe khozyaistvo SSSR v 1989 g."
+   and "Narodnoe khozyaistvo SSSR v 1990 g." (official state statistical
+   yearbooks, Moscow, Finansy i statistika, 1990-1991).
+   Digital transcriptions consulted via Istmat (https://istmat.org/,
+   CC BY-SA 4.0) and verified against printed yearbook page scans.
+
+4. ussr_century.rda
+   Primary source: Goskomstat USSR, "Narodnoe khozyaistvo SSSR za 70 let"
+   (official anniversary statistical yearbook, Moscow, Finansy i statistika,
+   1987), nodes 9253, 9304, 9312 via Istmat (https://istmat.org/, CC BY-SA 4.0).
+
+5. russia_elections.rda
+   Regional aggregate summaries (991 rows) computed from public official
+   Russian Central Election Commission (CEC / CIK RF) precinct returns:
+   - 2000, 2003, 2007, 2008, 2011, 2012, 2016, 2018, 2024: Tarasenko,
+     Bogatyrev & Savin (2026), Russian Election Data (RED, CC BY 4.0,
+     https://github.com/georgytarasenko/RED-replication-package).
+   - 2004, 2021: Public CEC precinct returns archived by Kobak, Shpilkin &
+     Pshenichnikov (https://github.com/dkobak/elections), used to replace
+     truncated upstream RED CSV files (documented in svod_errata()).
+
+6. svod_regions_dict.rda
+   Official public territorial classification crosswalk (Rosstat OKTMO/OKATO,
+   ISO 3166-2, UN M49, and historical Goskomstat USSR republic codes),
+   compiled by Markuss Saule (MIT).
+
+Extended External Datasets (GitHub Releases data-v0.3.0):
+   Not bundled inside the CRAN package. Retrieved only on explicit user call
+   via svod_get(), with full per-dataset upstream license and citation metadata
+   preserved in svod_cite() and svod_sources().
