@@ -1,4 +1,4 @@
-# Executes all three reproducible sample analyses using the installed svod 0.3.0
+# Executes all six reproducible sample analyses using the installed svod 0.3.0
 # package and exports their verified computed outputs to docs/analyses-data.js.
 suppressPackageStartupMessages(library(jsonlite))
 
@@ -31,6 +31,12 @@ cat("=== Running Analysis 2 ===\n")
 e2 <- run_in_env("analyses/02_soviet_to_municipal_demography.R")
 cat("=== Running Analysis 3 ===\n")
 e3 <- run_in_env("analyses/03_elections_and_deg.R")
+cat("=== Running Analysis 4 ===\n")
+e4 <- run_in_env("analyses/04_wwii_gender_scar.R")
+cat("=== Running Analysis 5 ===\n")
+e5 <- run_in_env("analyses/05_monetary_crises_fx.R")
+cat("=== Running Analysis 6 ===\n")
+e6 <- run_in_env("analyses/06_soviet_to_russia_trade.R")
 
 read_src <- function(p) paste(readLines(p, encoding = "UTF-8", warn = FALSE), collapse = "\n")
 
@@ -55,6 +61,22 @@ payload <- list(
     deg_compare = e3$deg_compare,
     errata = svod_errata("rus_elections_regional"),
     code = read_src("analyses/03_elections_and_deg.R")
+  ),
+  a4 = list(
+    ussr_sex = e4$ussr_sex[, c("year", "value_male", "value_female", "male_deficit_k", "men_per_100_women", "female_pct")],
+    rep_scar = e4$rep_scar[, c("name_en", "territory", "men_per_100_women_1959", "men_per_100_women_1987", "male_deficit_k_1959", "female_pct_1959")],
+    code = read_src("analyses/04_wwii_gender_scar.R")
+  ),
+  a5 = list(
+    macro_monthly = e5$macro_ru,
+    shocks = e5$shock_tbl,
+    code = read_src("analyses/05_monetary_crises_fx.R")
+  ),
+  a6 = list(
+    top_ussr_89 = e6$top_ussr_89,
+    pivot_ts = e6$pivot_ts[, c("year", "category", "turnover_bn_usd", "share_pct")],
+    top_rus_21 = e6$top_rus_21[, c("category", "turnover_bn_usd", "share_pct")],
+    code = read_src("analyses/06_soviet_to_russia_trade.R")
   )
 )
 
@@ -66,5 +88,5 @@ writeChar(enc2utf8(json_txt), con, eos = NULL, useBytes = TRUE)
 writeChar(";\n", con, eos = NULL, useBytes = TRUE)
 close(con)
 
-cat(sprintf("Wrote %s (%.1f KiB) with verified outputs from all 3 analyses.\n",
+cat(sprintf("Wrote %s (%.1f KiB) with verified outputs from all 6 analyses.\n",
             out_path, file.info(out_path)$size / 1024))

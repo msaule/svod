@@ -202,7 +202,7 @@ a:hover {
 .rail-links {
   display: flex;
   align-items: center;
-  gap: 1.4rem;
+  gap: 1rem;
   flex-wrap: wrap;
 }
 
@@ -872,25 +872,26 @@ td {
   color: var(--ink);
 }
 
-/* Sample Analyses 3-Column Feature Strip */
+/* Sample Analyses 3x2 Feature Grid */
 .analysis-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border: 2px solid var(--ink);
+  border-top: 2px solid var(--ink);
+  border-left: 2px solid var(--ink);
+  background: var(--paper);
 }
 
 .analysis-link {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 24px;
+  padding: 22px 24px;
   text-decoration: none;
   color: var(--ink);
   border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
   transition: background-color 0.14s ease-out, color 0.14s ease-out;
 }
-
-.analysis-link:last-child { border-right: 0; }
 
 .analysis-link:hover {
   background: var(--paper-deep);

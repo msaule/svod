@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sample Analyses — SVOD (1913–2025)</title>
-  <meta name="description" content="Three reproducible R analyses built with svod 0.3.0: Rosstat's 17-trillion-ruble double-counting & vintage revisions, 45 years of Soviet-to-municipal demography, and online voting vs paper precincts across 1.045M protocols.">
+  <title>Six Sample Analyses — SVOD (1913–2025)</title>
+  <meta name="description" content="Six reproducible R analyses built with svod 0.3.0: WWII Soviet gender scar, Russian monetary crises (2005–2026), USSR-to-Russia trade pivot, 17T RUB double-counting & revisions, 2,263 shrinking municipalities, and 1.045M election precincts.">
   <link rel="stylesheet" href="explorer.css">
 </head>
 <body>
@@ -16,9 +16,12 @@
       </a>
       <nav class="rail-links" aria-label="Sample analyses">
         <a href="index.html" data-i18n="nav_home">← Archive</a>
-        <a href="#analysis-1" data-i18n="nav_a1">01. Matryoshka &amp; Revisions</a>
-        <a href="#analysis-2" data-i18n="nav_a2">02. Demography (1979–2024)</a>
-        <a href="#analysis-3" data-i18n="nav_a3">03. Elections &amp; DEG</a>
+        <a href="#analysis-4" data-i18n="nav_a4">01. WWII Scar</a>
+        <a href="#analysis-5" data-i18n="nav_a5">02. Rates &amp; Ruble</a>
+        <a href="#analysis-6" data-i18n="nav_a6">03. Trade Pivot</a>
+        <a href="#analysis-1" data-i18n="nav_a1">04. 17T Ghost</a>
+        <a href="#analysis-2" data-i18n="nav_a2">05. Municipalities</a>
+        <a href="#analysis-3" data-i18n="nav_a3">06. Elections</a>
       </nav>
       <div class="rail-actions">
         <button type="button" class="btn-flat" id="lang-toggle" aria-label="Switch language">RU</button>
@@ -29,35 +32,173 @@
 
   <main id="top">
     <section class="poster" style="min-height:auto">
-      <div class="spread" style="padding: clamp(36px, 5vw, 64px) 0">
+      <div class="spread" style="padding: clamp(36px, 5vw, 60px) 0">
         <div class="section-head" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0">
           <div>
-            <h1 class="poster-title" style="font-size: clamp(2.8rem, 6vw, 5rem)">
-              <span data-i18n="hero_l1">WHAT YOU CAN BUILD</span>
-              <span class="accent-red" data-i18n="hero_l2">IN 40 LINES OF R</span>
+            <h1 class="poster-title" style="font-size: clamp(2.8rem, 6vw, 4.9rem)">
+              <span data-i18n="hero_l1">SIX REAL QUESTIONS,</span>
+              <span class="accent-red" data-i18n="hero_l2">40 LINES OF R EACH</span>
             </h1>
           </div>
           <div>
             <p class="poster-manifesto" style="margin-top:0" data-i18n="hero_lede">
-              Three real empirical notebooks generated straight from svod 0.3.0. Every chart and table below comes directly from running the runnable R scripts in our repository—copy any script, run it locally, and get the exact same numbers.
+              WWII demographics, wartime central banking, COMECON-to-China trade, regional inequality, shrinking towns, and precinct elections. Every single chart and number below came straight from running the six R scripts in our repo with svod 0.3.0. Copy any script and reproduce it locally.
             </p>
-            <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap">
-              <a class="btn-flat" href="#analysis-1" data-i18n="jump_1">1. 17T RUB Ghost</a>
-              <a class="btn-flat" href="#analysis-2" data-i18n="jump_2">2. 91.3% Shrinking</a>
-              <a class="btn-flat" href="#analysis-3" data-i18n="jump_3">3. +41pp DEG Gap</a>
+            <div style="margin-top:18px; display:flex; gap:8px; flex-wrap:wrap">
+              <a class="btn-flat" href="#analysis-4" data-i18n="jump_4">1. WWII Gender Scar</a>
+              <a class="btn-flat" href="#analysis-5" data-i18n="jump_5">2. 21% Key Rate &amp; Ruble</a>
+              <a class="btn-flat" href="#analysis-6" data-i18n="jump_6">3. Cuba → China Trade</a>
+              <a class="btn-flat" href="#analysis-1" data-i18n="jump_1">4. 17T RUB Ghost</a>
+              <a class="btn-flat" href="#analysis-2" data-i18n="jump_2">5. 91.3% Shrinking</a>
+              <a class="btn-flat" href="#analysis-3" data-i18n="jump_3">6. +41pp DEG Gap</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ANALYSIS 1: MATRYOSHKA & VINTAGE REVISIONS -->
+    <!-- ANALYSIS 01 (a4): THE SCAR OF WWII IN SOVIET GENDER RATIOS -->
+    <section class="band band-paper" id="analysis-4">
+      <div class="spread">
+        <div class="plate-grid">
+          <div class="plate-aside">
+            <div class="plate-num">
+              <span data-i18n="a4_tag">01 · Historical Demography</span>
+              <span>su_sex_1987 · 1940–1987</span>
+            </div>
+            <h2 class="plate-title" data-i18n="a4_title">The Scar of WWII in Soviet Gender Ratios</h2>
+            <p class="plate-copy" data-i18n="a4_p1">
+              Pull one 160-row Goskomstat table and you can literally see the Eastern Front burned into Soviet demographics. In 1959, Estonia had 78.1 men per 100 women, Ukraine had 79.7 (4.72 million fewer men than women), and the RSFSR had 12.68 million fewer men than women.
+            </p>
+            <p class="plate-copy" data-i18n="a4_p2">
+              Meanwhile, far from the front lines in Central Asia, Tajikistan sat at 95.0 men per 100 women. Even 42 years after 1945, in 1987, the USSR still carried a 16.68-million male deficit.
+            </p>
+            <div class="plate-callout-stat alert" id="a4-stat"></div>
+            <div class="plate-actions">
+              <button type="button" class="btn-flat" id="a4-copy-btn" data-i18n="copy_script">Copy Full R Script</button>
+              <a class="btn-flat" href="https://github.com/msaule/svod/blob/main/analyses/04_wwii_gender_scar.R" target="_blank" rel="noopener">GitHub .R</a>
+            </div>
+          </div>
+
+          <div class="plate-canvas">
+            <div class="canvas-head">
+              <h3 data-i18n="a4_c1_h">Men per 100 Women Across All 15 Republics: 1959 Scar → 1987 Recovery</h3>
+              <span class="unit-tag">100 = EQUALITY · DUMBBELL SLOPE</span>
+            </div>
+            <div class="legend-inline">
+              <span><i class="swatch" style="background:#b8180e"></i><span data-i18n="a4_leg1">1959 Census (14 yrs after WWII)</span></span>
+              <span><i class="swatch" style="background:#0d0d0d"></i><span data-i18n="a4_leg2">1987 Benchmark (42 yrs after WWII)</span></span>
+            </div>
+            <div class="svg-stage" id="a4-svg-stage"></div>
+
+            <h3 style="font:700 18px/1.2 var(--display);text-transform:uppercase;letter-spacing:0.05em;margin:22px 0 8px" data-i18n="a4_t_h">USSR-Wide Male Deficit Over Half a Century (1940–1987)</h3>
+            <div class="table-scroll" id="a4-ussr-table"></div>
+
+            <details class="r-fold">
+              <summary data-i18n="show_full_r">Full runnable script: analyses/04_wwii_gender_scar.R</summary>
+              <pre class="code-block"><code id="a4-code"></code></pre>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYSIS 02 (a5): EVERY RUSSIAN MONETARY CRISIS ON ONE TIMELINE -->
+    <section class="band band-dark" id="analysis-5">
+      <div class="spread">
+        <div class="plate-grid">
+          <div class="plate-aside">
+            <div class="plate-num">
+              <span data-i18n="a5_tag">02 · Macro &amp; Central Banking</span>
+              <span>bis_policy + bis_dollar · 2005–2026</span>
+            </div>
+            <h2 class="plate-title" data-i18n="a5_title">Every Russian Monetary Crisis on One Chart</h2>
+            <p class="plate-copy" data-i18n="a5_p1">
+              Join BIS policy rates and USD/RUB exchange rates in two lines of R and you get 263 consecutive months right through November 2026. Watch the Central Bank slam the brakes across five separate regimes: 13% in 2008, 17% in Dec 2014, emergency 20% in Feb 2022, and 21% in late 2024.
+            </p>
+            <p class="plate-copy" data-i18n="a5_p2">
+              Hover anywhere across the chart to read both the exact monthly CBR key rate and average RUB/USD exchange rate side by side.
+            </p>
+            <div class="plate-callout-stat alert" id="a5-stat"></div>
+            <div class="plate-actions">
+              <button type="button" class="btn-flat" id="a5-copy-btn" data-i18n="copy_script">Copy Full R Script</button>
+              <a class="btn-flat" href="https://github.com/msaule/svod/blob/main/analyses/05_monetary_crises_fx.R" target="_blank" rel="noopener">GitHub .R</a>
+            </div>
+          </div>
+
+          <div class="plate-canvas">
+            <div class="canvas-head">
+              <h3 data-i18n="a5_c1_h">CBR Policy Rate (%) &amp; Ruble Exchange Rate (RUB / USD), 2005–2026</h3>
+              <span class="unit-tag">263 MONTHS · HOVER FOR CROSSHAIR</span>
+            </div>
+            <div class="legend-inline">
+              <span><i class="swatch" style="background:#f04a3a"></i><span data-i18n="a5_leg1">CBR Policy Rate (% / yr, left axis)</span></span>
+              <span><i class="swatch" style="background:#ffffff"></i><span data-i18n="a5_leg2">USD/RUB Exchange Rate (right axis)</span></span>
+            </div>
+            <div class="svg-stage" id="a5-svg-stage"></div>
+
+            <h3 style="font:700 18px/1.2 var(--display);text-transform:uppercase;letter-spacing:0.05em;margin:22px 0 8px" data-i18n="a5_t_h">Five Monetary Shock Peaks (2008–2026)</h3>
+            <div class="table-scroll" id="a5-shock-table"></div>
+
+            <details class="r-fold">
+              <summary data-i18n="show_full_r">Full runnable script: analyses/05_monetary_crises_fx.R</summary>
+              <pre class="code-block"><code id="a5-code"></code></pre>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYSIS 03 (a6): SOVIET -> RUSSIAN TRADE PIVOT -->
+    <section class="band band-paper" id="analysis-6" style="background: var(--paper-deep)">
+      <div class="spread">
+        <div class="plate-grid">
+          <div class="plate-aside">
+            <div class="plate-num">
+              <span data-i18n="a6_tag">03 · International Trade</span>
+              <span>1989 USSR → 1996–2021 Russia</span>
+            </div>
+            <h2 class="plate-title" data-i18n="a6_title">From East Germany &amp; Cuba to China</h2>
+            <p class="plate-copy" data-i18n="a6_p1">
+              In 1989, the USSR's top six trade partners were East Germany (9.8%), Bulgaria (9.6%), Poland (9.4%), Czechoslovakia (9.1%), Hungary (6.4%), and Cuba (5.5%)—ahead of West Germany and Finland. China wasn't even in the top ten.
+            </p>
+            <p class="plate-copy" data-i18n="a6_p2">
+              Jump to rus_trade_partners (1996–2021): watch Ukraine collapse from a top partner to near zero after 2014 while China surges to $141.4 billion (18.0% of all Russian trade)—more than double Germany's share.
+            </p>
+            <div class="plate-callout-stat alert" id="a6-stat"></div>
+            <div class="plate-actions">
+              <button type="button" class="btn-flat" id="a6-copy-btn" data-i18n="copy_script">Copy Full R Script</button>
+              <a class="btn-flat" href="https://github.com/msaule/svod/blob/main/analyses/06_soviet_to_russia_trade.R" target="_blank" rel="noopener">GitHub .R</a>
+            </div>
+          </div>
+
+          <div class="plate-canvas">
+            <div class="canvas-head">
+              <h3 data-i18n="a6_c1_h">Share of Total Russian Foreign Trade by Partner (1996–2021)</h3>
+              <span class="unit-tag">% OF TOTAL TURNOVER · HOVER TO COMPARE</span>
+            </div>
+            <div class="legend-inline" id="a6-legend"></div>
+            <div class="svg-stage" id="a6-svg-stage"></div>
+
+            <h3 style="font:700 18px/1.2 var(--display);text-transform:uppercase;letter-spacing:0.05em;margin:22px 0 8px" data-i18n="a6_t_h">Side-by-Side: Top Trade Partners of USSR (1989) vs. Russia (2021)</h3>
+            <div class="table-scroll" id="a6-compare-table"></div>
+
+            <details class="r-fold">
+              <summary data-i18n="show_full_r">Full runnable script: analyses/06_soviet_to_russia_trade.R</summary>
+              <pre class="code-block"><code id="a6-code"></code></pre>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYSIS 04 (a1): MATRYOSHKA & VINTAGE REVISIONS -->
     <section class="band band-paper" id="analysis-1">
       <div class="spread">
         <div class="plate-grid">
           <div class="plate-aside">
             <div class="plate-num">
-              <span data-i18n="a1_tag">Analysis 01 · Regional Economics</span>
+              <span data-i18n="a1_tag">04 · Regional Economics</span>
               <span>ru26_01 vs rus_regions_08</span>
             </div>
             <h2 class="plate-title" data-i18n="a1_title">The 17-Trillion-Ruble Ghost &amp; Quiet Revisions</h2>
@@ -85,7 +226,7 @@
             </div>
             <div class="svg-stage" id="a1-svg-stage"></div>
 
-            <h3 style="font:700 18px/1.2 var(--display);text-transform:uppercase;letter-spacing:0.05em;margin:24px 0 8px" data-i18n="a1_t_h">Biggest Quiet Rosstat Revisions Between V1 (2021) and V2 (2023)</h3>
+            <h3 style="font:700 18px/1.2 var(--display);text-transform:uppercase;letter-spacing:0.05em;margin:22px 0 8px" data-i18n="a1_t_h">Biggest Quiet Rosstat Revisions Between V1 (2021) and V2 (2023)</h3>
             <div class="table-scroll" id="a1-rev-table"></div>
 
             <details class="r-fold">
@@ -97,14 +238,14 @@
       </div>
     </section>
 
-    <!-- ANALYSIS 2: DEMOGRAPHY 1979-2024 -->
+    <!-- ANALYSIS 05 (a2): DEMOGRAPHY 1979-2024 -->
     <section class="band band-dark" id="analysis-2">
       <div class="spread">
         <div class="plate-grid">
           <div class="plate-aside">
             <div class="plate-num">
-              <span data-i18n="a2_tag">Analysis 02 · Demography</span>
-              <span>1979–2024</span>
+              <span data-i18n="a2_tag">05 · Municipal Demography</span>
+              <span>1979–2024 · 2,263 Towns</span>
             </div>
             <h2 class="plate-title" data-i18n="a2_title">From Soviet Boom to 91.3% Shrinking Towns</h2>
             <p class="plate-copy" data-i18n="a2_p1">
@@ -131,7 +272,7 @@
             </div>
             <div class="svg-stage" id="a2-svg-stage"></div>
 
-            <h3 style="font:700 18px/1.2 var(--display);text-transform:uppercase;letter-spacing:0.05em;margin:24px 0 8px" data-i18n="a2_t_h">How Long It Took to Recover to 1990 Life Expectancy</h3>
+            <h3 style="font:700 18px/1.2 var(--display);text-transform:uppercase;letter-spacing:0.05em;margin:22px 0 8px" data-i18n="a2_t_h">How Long It Took to Recover to 1990 Life Expectancy</h3>
             <div class="table-scroll" id="a2-shock-table"></div>
 
             <details class="r-fold">
@@ -143,13 +284,13 @@
       </div>
     </section>
 
-    <!-- ANALYSIS 3: ELECTIONS, REGIONAL SPREAD & ONLINE VOTING -->
+    <!-- ANALYSIS 06 (a3): ELECTIONS, REGIONAL SPREAD & ONLINE VOTING -->
     <section class="band band-paper" id="analysis-3">
       <div class="spread">
         <div class="plate-grid">
           <div class="plate-aside">
             <div class="plate-num">
-              <span data-i18n="a3_tag">Analysis 03 · Elections</span>
+              <span data-i18n="a3_tag">06 · Electoral Forensics</span>
               <span>2000–2024 · 1.045M UIKs</span>
             </div>
             <h2 class="plate-title" data-i18n="a3_title">Quadrupled Spread &amp; The +41-Point Online Gap</h2>
@@ -177,7 +318,7 @@
             </div>
             <div class="svg-stage" id="a3-svg-stage"></div>
 
-            <h3 style="font:700 18px/1.2 var(--display);text-transform:uppercase;letter-spacing:0.05em;margin:24px 0 8px" data-i18n="a3_t_h">Paper Precincts vs. Online Remote Voting (DEG)</h3>
+            <h3 style="font:700 18px/1.2 var(--display);text-transform:uppercase;letter-spacing:0.05em;margin:22px 0 8px" data-i18n="a3_t_h">Paper Precincts vs. Online Remote Voting (DEG)</h3>
             <div class="table-scroll" id="a3-deg-table"></div>
 
             <details class="r-fold">
@@ -192,7 +333,7 @@
 
   <footer class="colophon">
     <div class="colophon-inner">
-      <span>SVOD v0.3.0 · All numbers computed live via analyses/run_all.R</span>
+      <span>SVOD v0.3.0 · All six analyses computed live via analyses/run_all.R</span>
       <span>
         <a href="index.html">Back to Interactive Archive</a> ·
         <a href="https://github.com/msaule/svod/tree/main/analyses" target="_blank" rel="noopener">Browse R Scripts on GitHub</a>
