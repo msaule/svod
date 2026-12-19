@@ -76,16 +76,43 @@ with sync_playwright() as p:
     page.click("#lang-toggle")
     assert page.locator("html").get_attribute("lang") == "en"
 
-    # 9. Verify responsive layout at 320, 640, 1366 with zero horizontal overflow
+    # 9. Verify responsive layout on index.html at 320, 640, 1366 with zero horizontal overflow
     for width in [320, 640, 1366]:
         page.set_viewport_size({"width": width, "height": 840})
         overflow = page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
-        assert not overflow, f"Horizontal overflow at width={width}"
+        assert not overflow, f"Horizontal overflow on index.html at width={width}"
+
+    # 10. Verify analyses.html (all 3 live-computed analyses, 3 SVGs, 3 tables, Copy R, EN/RU, responsive)
+    page.set_viewport_size({"width": 1366, "height": 860})
+    page.goto((root / "analyses.html").as_uri())
+    page.wait_for_load_state("networkidle")
+    assert page.locator("h1").count() == 1
+    for st in ["a1-svg-stage", "a2-svg-stage", "a3-svg-stage"]:
+        assert page.locator(f"#{st} svg").count() == 1, f"Missing SVG in {st}"
+    assert page.locator("#a1-rev-table tbody tr").count() == 8
+    assert page.locator("#a2-shock-table tbody tr").count() == 10
+    assert page.locator("#a3-deg-table tbody tr").count() == 2
+
+    for aid in ["analysis-1", "analysis-2", "analysis-3"]:
+        page.locator(f"#{aid}").scroll_into_view_if_needed()
+        shots[aid] = tmp / f"svod-v3-{aid}.png"
+        page.screenshot(path=str(shots[aid]), full_page=False)
+
+    page.click("#a1-copy-btn")
+    page.wait_for_selector("#a1-copy-btn.copied", timeout=1500)
+    page.click("#lang-toggle")
+    assert page.locator("html").get_attribute("lang") == "ru"
+    page.click("#lang-toggle")
+
+    for width in [320, 640, 1366]:
+        page.set_viewport_size({"width": width, "height": 840})
+        overflow = page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
+        assert not overflow, f"Horizontal overflow on analyses.html at width={width}"
 
     assert not errors, f"JS/console errors: {errors}"
     assert not net_reqs, f"Unexpected external HTTP requests: {net_reqs}"
     ctx.close()
     browser.close()
 
-print("PASS Upgraded Svod Web Explorer QA (0 errors, 0 external requests, 6 SVGs, 85-region scatter, 145 datasets + 3,135 indicators, 13 errata, EN/RU, 320/640/1366 responsive).")
+print("PASS Svod Web Explorer + Sample Analyses QA (0 errors, 0 external requests, 9 SVGs, 3 live analyses, EN/RU, 320/640/1366 responsive).")
 print("Screenshots:", ", ".join(str(v) for v in shots.values()))

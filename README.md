@@ -5,6 +5,7 @@
 **Svod** (`svod` v0.3.0) is an open-source R package and reproducible statistical archive spanning **1913–2025** across Goskomstat Soviet yearbooks, Rosstat regional and municipal registers, Russian precinct election records, BIS monetary indicators, and post-Soviet transition panels.
 
 - **Interactive Web Explorer (EN / RU):** [msaule.dev/svod](https://msaule.dev/svod/)
+- **Reproducible Sample Analyses (3 runnable R notebooks):** [msaule.dev/svod/analyses.html](https://msaule.dev/svod/analyses.html) (`analyses/`)
 - **Versioned Data Releases (145 tables, 3.59M observations):** [GitHub Releases `data-v0.3.0`](https://github.com/msaule/svod/releases/tag/data-v0.3.0)
 
 ## Install in R

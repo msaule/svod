@@ -444,7 +444,7 @@ a:hover {
 }
 
 .plate-num {
-  font: 700 15px/1 var(--display);
+  font: 700 15px/1.15 var(--display);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--red);
@@ -453,6 +453,8 @@ a:hover {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .band-dark .plate-num {
@@ -491,6 +493,10 @@ a:hover {
 
 .plate-callout-stat.alert .big-num {
   color: var(--red);
+}
+
+.band-dark .plate-callout-stat.alert .big-num {
+  color: var(--red-on-dark);
 }
 
 .plate-callout-stat .big-desc {
@@ -866,6 +872,53 @@ td {
   color: var(--ink);
 }
 
+/* Sample Analyses 3-Column Feature Strip */
+.analysis-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 2px solid var(--ink);
+}
+
+.analysis-link {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  text-decoration: none;
+  color: var(--ink);
+  border-right: 2px solid var(--ink);
+  transition: background-color 0.14s ease-out, color 0.14s ease-out;
+}
+
+.analysis-link:last-child { border-right: 0; }
+
+.analysis-link:hover {
+  background: var(--paper-deep);
+  color: var(--ink);
+}
+
+.analysis-link:hover .analysis-num { color: var(--red); }
+.analysis-link:hover p { color: var(--ink); }
+
+.analysis-num {
+  font: 700 clamp(1.8rem, 2.8vw, 2.5rem)/1 var(--display);
+  color: var(--red);
+  letter-spacing: -0.01em;
+}
+
+.analysis-link h3 {
+  font: 700 22px/1.1 var(--display);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.analysis-link p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-dim);
+}
+
 /* R Workbench Grid */
 .r-grid {
   display: grid;
@@ -920,9 +973,15 @@ footer.colophon {
   .plate-grid,
   .section-head,
   .forensic-cases,
+  .analysis-strip,
   .r-grid {
     grid-template-columns: 1fr;
   }
+  .analysis-link {
+    border-right: 0;
+    border-bottom: 2px solid var(--ink);
+  }
+  .analysis-link:last-child { border-bottom: 0; }
   .poster-left {
     border-right: 0;
     border-bottom: 2px solid var(--rule-dark);

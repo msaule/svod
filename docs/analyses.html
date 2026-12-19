@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sample Analyses — SVOD (1913–2025)</title>
+  <meta name="description" content="Three reproducible R analyses built with svod 0.3.0: Rosstat's 17-trillion-ruble double-counting & vintage revisions, 45 years of Soviet-to-municipal demography, and online voting vs paper precincts across 1.045M protocols.">
+  <link rel="stylesheet" href="explorer.css">
+</head>
+<body>
+  <header class="rail">
+    <div class="rail-inner">
+      <a class="rail-mark" href="index.html">
+        <span class="rail-square" aria-hidden="true"></span>
+        <strong>SVOD</strong>
+      </a>
+      <nav class="rail-links" aria-label="Sample analyses">
+        <a href="index.html" data-i18n="nav_home">← Archive</a>
+        <a href="#analysis-1" data-i18n="nav_a1">01. Matryoshka &amp; Revisions</a>
+        <a href="#analysis-2" data-i18n="nav_a2">02. Demography (1979–2024)</a>
+        <a href="#analysis-3" data-i18n="nav_a3">03. Elections &amp; DEG</a>
+      </nav>
+      <div class="rail-actions">
+        <button type="button" class="btn-flat" id="lang-toggle" aria-label="Switch language">RU</button>
+        <a class="btn-flat" href="https://github.com/msaule/svod/tree/main/analyses" target="_blank" rel="noopener">R Scripts</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="poster" style="min-height:auto">
+      <div class="spread" style="padding: clamp(36px, 5vw, 64px) 0">
+        <div class="section-head" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0">
+          <div>
+            <h1 class="poster-title" style="font-size: clamp(2.8rem, 6vw, 5rem)">
+              <span data-i18n="hero_l1">WHAT YOU CAN BUILD</span>
+              <span class="accent-red" data-i18n="hero_l2">IN 40 LINES OF R</span>
+            </h1>
+          </div>
+          <div>
+            <p class="poster-manifesto" style="margin-top:0" data-i18n="hero_lede">
+              Three real empirical notebooks generated straight from svod 0.3.0. Every chart and table below comes directly from running the runnable R scripts in our repository—copy any script, run it locally, and get the exact same numbers.
+            </p>
+            <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap">
+              <a class="btn-flat" href="#analysis-1" data-i18n="jump_1">1. 17T RUB Ghost</a>
+              <a class="btn-flat" href="#analysis-2" data-i18n="jump_2">2. 91.3% Shrinking</a>
+              <a class="btn-flat" href="#analysis-3" data-i18n="jump_3">3. +41pp DEG Gap</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYSIS 1: MATRYOSHKA & VINTAGE REVISIONS -->
+    <section class="band band-paper" id="analysis-1">
+      <div class="spread">
+        <div class="plate-grid">
+          <div class="plate-aside">
+            <div class="plate-num">
+              <span data-i18n="a1_tag">Analysis 01 · Regional Economics</span>
+              <span>ru26_01 vs rus_regions_08</span>
+            </div>
+            <h2 class="plate-title" data-i18n="a1_title">The 17-Trillion-Ruble Ghost &amp; Quiet Revisions</h2>
+            <p class="plate-copy" data-i18n="a1_p1">
+              Sum raw Rosstat regional GRP without thinking and you'll accidentally invent 17.21 trillion rubles (+10.96%) of fake economy in 2023 alone—because Tyumen and Arkhangelsk appear twice, once with their Arctic oil okrugs and once without.
+            </p>
+            <p class="plate-copy" data-i18n="a1_p2">
+              Then run svod_compare_vintages() between Rosstat's 2000–2021 vintage and its newer 2001–2023 release: 84 regional cells quietly shifted by +602.9 billion rubles net (Moscow's 2020 GRP alone jumped +404 billion), while 60 ambiguous OKTMO keys silently blow up naive merges.
+            </p>
+            <div class="plate-callout-stat alert" id="a1-stat"></div>
+            <div class="plate-actions">
+              <button type="button" class="btn-flat" id="a1-copy-btn" data-i18n="copy_script">Copy Full R Script</button>
+              <a class="btn-flat" href="https://github.com/msaule/svod/blob/main/analyses/01_matryoshka_and_revisions.R" target="_blank" rel="noopener">GitHub .R</a>
+            </div>
+          </div>
+
+          <div class="plate-canvas">
+            <div class="canvas-head">
+              <h3 data-i18n="a1_c1_h">Actual Russian GRP vs. Phantom Double-Counted GRP (2015–2023)</h3>
+              <span class="unit-tag">TRILLION RUB · RAW VS DEDUPED</span>
+            </div>
+            <div class="legend-inline">
+              <span><i class="swatch" style="background:#0d0d0d"></i><span data-i18n="a1_leg1">Real deduplicated GRP (85 subjects)</span></span>
+              <span><i class="swatch" style="background:#b8180e"></i><span data-i18n="a1_leg2">Phantom nested double-count (Tyumen + Arkhangelsk)</span></span>
+            </div>
+            <div class="svg-stage" id="a1-svg-stage"></div>
+
+            <h3 style="font:700 18px/1.2 var(--display);text-transform:uppercase;letter-spacing:0.05em;margin:24px 0 8px" data-i18n="a1_t_h">Biggest Quiet Rosstat Revisions Between V1 (2021) and V2 (2023)</h3>
+            <div class="table-scroll" id="a1-rev-table"></div>
+
+            <details class="r-fold">
+              <summary data-i18n="show_full_r">Full runnable script: analyses/01_matryoshka_and_revisions.R</summary>
+              <pre class="code-block"><code id="a1-code"></code></pre>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYSIS 2: DEMOGRAPHY 1979-2024 -->
+    <section class="band band-dark" id="analysis-2">
+      <div class="spread">
+        <div class="plate-grid">
+          <div class="plate-aside">
+            <div class="plate-num">
+              <span data-i18n="a2_tag">Analysis 02 · Demography</span>
+              <span>1979–2024</span>
+            </div>
+            <h2 class="plate-title" data-i18n="a2_title">From Soviet Boom to 91.3% Shrinking Towns</h2>
+            <p class="plate-copy" data-i18n="a2_p1">
+              Stitch three svod layers together and you watch a 45-year demographic inversion in real time. In the 1980s, Central Asia generated 37.9% of the entire USSR's population gain. After 1991, Russian life expectancy plunged 4.42 years and took 21 years—until 2011—just to get back to 1990.
+            </p>
+            <p class="plate-copy" data-i18n="a2_p2">
+              Drop down to Russia's 2,263 individual municipalities with svod_municipal_panel(2018:2023): 81.9% were already losing people naturally before COVID. In 2021, municipal deaths surged to 2.39 million against 1.37 million births—a 1.02-million single-year natural loss across 91.3% of all municipalities.
+            </p>
+            <div class="plate-callout-stat alert" id="a2-stat"></div>
+            <div class="plate-actions">
+              <button type="button" class="btn-flat" id="a2-copy-btn" data-i18n="copy_script">Copy Full R Script</button>
+              <a class="btn-flat" href="https://github.com/msaule/svod/blob/main/analyses/02_soviet_to_municipal_demography.R" target="_blank" rel="noopener">GitHub .R</a>
+            </div>
+          </div>
+
+          <div class="plate-canvas">
+            <div class="canvas-head">
+              <h3 data-i18n="a2_c1_h">Russian Municipal Births vs. Deaths &amp; Share Shrinking (2018–2023)</h3>
+              <span class="unit-tag">2,263 MUNICIPALITIES · SVOD_MUNICIPAL_PANEL()</span>
+            </div>
+            <div class="legend-inline">
+              <span><i class="swatch" style="background:#ffffff"></i><span data-i18n="a2_leg1">Live births (millions)</span></span>
+              <span><i class="swatch" style="background:#f04a3a"></i><span data-i18n="a2_leg2">Deaths (millions)</span></span>
+            </div>
+            <div class="svg-stage" id="a2-svg-stage"></div>
+
+            <h3 style="font:700 18px/1.2 var(--display);text-transform:uppercase;letter-spacing:0.05em;margin:24px 0 8px" data-i18n="a2_t_h">How Long It Took to Recover to 1990 Life Expectancy</h3>
+            <div class="table-scroll" id="a2-shock-table"></div>
+
+            <details class="r-fold">
+              <summary data-i18n="show_full_r">Full runnable script: analyses/02_soviet_to_municipal_demography.R</summary>
+              <pre class="code-block"><code id="a2-code"></code></pre>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYSIS 3: ELECTIONS, REGIONAL SPREAD & ONLINE VOTING -->
+    <section class="band band-paper" id="analysis-3">
+      <div class="spread">
+        <div class="plate-grid">
+          <div class="plate-aside">
+            <div class="plate-num">
+              <span data-i18n="a3_tag">Analysis 03 · Elections</span>
+              <span>2000–2024 · 1.045M UIKs</span>
+            </div>
+            <h2 class="plate-title" data-i18n="a3_title">Quadrupled Spread &amp; The +41-Point Online Gap</h2>
+            <p class="plate-copy" data-i18n="a3_p1">
+              In the 2000 presidential race, Russia's 83 baseline regions clustered tightly: the interquartile range of regional turnout was just 4.3 percentage points. By 2021 that spread had quadrupled to 17.2 points, with regions stretching from 37.0% to 94.4%.
+            </p>
+            <p class="plate-copy" data-i18n="a3_p2">
+              Keeping remote electronic voting (DEG) separate exposes why mixing channels ruins comparisons: in 2021 Duma races, online turnout hit 92.4% versus 51.4% on paper (+41.0 pp); in 2024, 8.06 million online ballots logged 95.5% turnout versus 75.0% in physical precincts.
+            </p>
+            <div class="plate-callout-stat alert" id="a3-stat"></div>
+            <div class="plate-actions">
+              <button type="button" class="btn-flat" id="a3-copy-btn" data-i18n="copy_script">Copy Full R Script</button>
+              <a class="btn-flat" href="https://github.com/msaule/svod/blob/main/analyses/03_elections_and_deg.R" target="_blank" rel="noopener">GitHub .R</a>
+            </div>
+          </div>
+
+          <div class="plate-canvas">
+            <div class="canvas-head">
+              <h3 data-i18n="a3_c1_h">Cross-Regional Turnout Spread (Min–Max Range, IQR &amp; National Rate, 2000–2024)</h3>
+              <span class="unit-tag">83 BASELINE REGIONS · OFFLINE PRECINCTS</span>
+            </div>
+            <div class="legend-inline">
+              <span><i class="swatch" style="background:#0d0d0d"></i><span data-i18n="a3_leg1">Min–Max regional range &amp; IQR width</span></span>
+              <span><i class="swatch" style="background:#b8180e"></i><span data-i18n="a3_leg2">National paper turnout %</span></span>
+            </div>
+            <div class="svg-stage" id="a3-svg-stage"></div>
+
+            <h3 style="font:700 18px/1.2 var(--display);text-transform:uppercase;letter-spacing:0.05em;margin:24px 0 8px" data-i18n="a3_t_h">Paper Precincts vs. Online Remote Voting (DEG)</h3>
+            <div class="table-scroll" id="a3-deg-table"></div>
+
+            <details class="r-fold">
+              <summary data-i18n="show_full_r">Full runnable script: analyses/03_elections_and_deg.R</summary>
+              <pre class="code-block"><code id="a3-code"></code></pre>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="colophon-inner">
+      <span>SVOD v0.3.0 · All numbers computed live via analyses/run_all.R</span>
+      <span>
+        <a href="index.html">Back to Interactive Archive</a> ·
+        <a href="https://github.com/msaule/svod/tree/main/analyses" target="_blank" rel="noopener">Browse R Scripts on GitHub</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="analyses-data.js"></script>
+  <script src="analyses.js"></script>
+</body>
+</html>
